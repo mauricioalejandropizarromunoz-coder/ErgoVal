@@ -27,6 +27,7 @@ import {
   X,
   ExternalLink,
   FileCode,
+  GraduationCap,
 } from 'lucide-react';
 import {
   DisplayPreferences,
@@ -95,6 +96,11 @@ const EnvironmentalMethodsWorkspace = lazy(() =>
 const KatePosePlatesWorkspace = lazy(() =>
   import('./components/KatePosePlatesWorkspace').then((m) => ({
     default: m.KatePosePlatesWorkspace,
+  })),
+);
+const ErgoCourseWorkspace = lazy(() =>
+  import('./components/ErgoCourseWorkspace').then((m) => ({
+    default: m.ErgoCourseWorkspace,
   })),
 );
 
@@ -218,8 +224,9 @@ export default function App() {
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [isDisclaimerDismissed, setIsDisclaimerDismissed] = useState(false);
 
-  // Espacio de trabajo superior: Estudio Multipestaña, Video IA, Avatar Libre 3D, Testeo Avatar 3D, Motor 3D Figuras, Confort Térmico o Fórmulas
+  // Espacio de trabajo superior: Curso Online de Ergonomía (AR) o módulos técnicos ErgoEval
   const [activeWorkspace, setActiveWorkspace] = useState<
+    | 'curso_ergonomia'
     | 'evaluador'
     | 'video_ia'
     | 'video_mellizo'
@@ -234,7 +241,7 @@ export default function App() {
     | 'formulas'
     | 'html_v5'
     | 'kate_laminas'
-  >('evaluador');
+  >('curso_ergonomia');
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState<boolean>(false);
   const [envWorkspaceMethodId, setEnvWorkspaceMethodId] = useState<EnvironmentalMethodId>(MethodId.FANGER);
   const [isVideoExpanded, setIsVideoExpanded] = useState<boolean>(false);
@@ -574,6 +581,7 @@ export default function App() {
   const highlightClass = preferences.highlightInputs ? 'highlight-inputs' : '';
 
   const workspaceLabelMap: Record<typeof activeWorkspace, string> = {
+    curso_ergonomia: 'Curso Online Ergonomía (AR)',
     evaluador: 'Estudio Multipestaña',
     video_ia: 'Video IA · Informe',
     video_mellizo: 'Vídeo Mellizo 3D',
@@ -623,95 +631,128 @@ export default function App() {
             </span>
           </div>
 
-          {/* Navegación rápida de secciones del estudio y utilidades documentales */}
-          <nav className="hidden lg:flex items-center gap-3 text-xs font-medium text-slate-600 flex-wrap justify-center">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveWorkspace('evaluador');
-                navigateToSlide(0);
-              }}
-              className={`py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-slate-900 ${
-                activeWorkspace === 'evaluador' && safeSlideIndex === 0
-                  ? 'text-sky-700 font-semibold underline underline-offset-4'
-                  : ''
-              }`}
-            >
-              Datos Generales
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveWorkspace('evaluador');
-                navigateToSlide(1);
-              }}
-              className={`py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-slate-900 tabular-nums ${
-                activeWorkspace === 'evaluador' && safeSlideIndex >= 1 && safeSlideIndex <= tabs.length
-                  ? 'text-sky-700 font-semibold underline underline-offset-4'
-                  : ''
-              }`}
-            >
-              Pestañas ({tabs.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveWorkspace('evaluador');
-                navigateToSlide(tabs.length + 1);
-              }}
-              className={`py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-slate-900 ${
-                activeWorkspace === 'evaluador' && safeSlideIndex === tabs.length + 1
-                  ? 'text-sky-700 font-semibold underline underline-offset-4'
-                  : ''
-              }`}
-            >
-              Resumen
-            </button>
+          {/* Navegación rápida: Curso Online AR (sin distracciones) o Estudio ErgoEval */}
+          {activeWorkspace === 'curso_ergonomia' ? (
+            <nav className="hidden lg:flex items-center gap-4 text-xs font-medium text-slate-600">
+              <span className="text-slate-900 font-semibold">
+                Academia Online de Ergonomía Laboral · República Argentina
+              </span>
+              <span className="text-slate-300">|</span>
+              <button
+                type="button"
+                onClick={handleDownloadManualPdf}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+              >
+                <FileDown className="w-3.5 h-3.5 text-sky-600" />
+                Manual PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenReference()}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-sky-600" />
+                Fórmulas y Libro
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsDisplayModalOpen(true)}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+              >
+                <Sliders className="w-3.5 h-3.5 text-sky-600" />
+                Visualización
+              </button>
+            </nav>
+          ) : (
+            <nav className="hidden lg:flex items-center gap-3 text-xs font-medium text-slate-600 flex-wrap justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveWorkspace('evaluador');
+                  navigateToSlide(0);
+                }}
+                className={`py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-slate-900 ${
+                  activeWorkspace === 'evaluador' && safeSlideIndex === 0
+                    ? 'text-sky-700 font-semibold underline underline-offset-4'
+                    : ''
+                }`}
+              >
+                Datos Generales
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveWorkspace('evaluador');
+                  navigateToSlide(1);
+                }}
+                className={`py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-slate-900 tabular-nums ${
+                  activeWorkspace === 'evaluador' && safeSlideIndex >= 1 && safeSlideIndex <= tabs.length
+                    ? 'text-sky-700 font-semibold underline underline-offset-4'
+                    : ''
+                }`}
+              >
+                Pestañas ({tabs.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveWorkspace('evaluador');
+                  navigateToSlide(tabs.length + 1);
+                }}
+                className={`py-1 whitespace-nowrap shrink-0 cursor-pointer hover:text-slate-900 ${
+                  activeWorkspace === 'evaluador' && safeSlideIndex === tabs.length + 1
+                    ? 'text-sky-700 font-semibold underline underline-offset-4'
+                    : ''
+                }`}
+              >
+                Resumen
+              </button>
 
-            <span className="text-slate-300">|</span>
+              <span className="text-slate-300">|</span>
 
-            <button
-              type="button"
-              onClick={handleDownloadManualPdf}
-              className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
-              title="Descargar procedimiento descriptivo de los métodos y manual de uso en PDF"
-            >
-              <FileDown className="w-3.5 h-3.5 text-sky-600" />
-              Manual PDF
-            </button>
+              <button
+                type="button"
+                onClick={handleDownloadManualPdf}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+                title="Descargar procedimiento descriptivo de los métodos y manual de uso en PDF"
+              >
+                <FileDown className="w-3.5 h-3.5 text-sky-600" />
+                Manual PDF
+              </button>
 
-            <button
-              type="button"
-              onClick={() => handleOpenReference()}
-              className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
-              title="Abrir fórmulas, multiplicadores y tablas del libro de Mauricio Pizarro"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-sky-600" />
-              Fórmulas y Libro
-            </button>
+              <button
+                type="button"
+                onClick={() => handleOpenReference()}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+                title="Abrir fórmulas, multiplicadores y tablas del libro de Mauricio Pizarro"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-sky-600" />
+                Fórmulas y Libro
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setIsDisplayModalOpen(true)}
-              className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
-              title="Personalizar color de fondo, alto contraste y tamaño de letra"
-            >
-              <Sliders className="w-3.5 h-3.5 text-sky-600" />
-              Visualización
-            </button>
+              <button
+                type="button"
+                onClick={() => setIsDisplayModalOpen(true)}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+                title="Personalizar color de fondo, alto contraste y tamaño de letra"
+              >
+                <Sliders className="w-3.5 h-3.5 text-sky-600" />
+                Visualización
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setIsAboutModalOpen(true)}
-              className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
-              title="Aviso de enlace compartido, responsabilidad profesional y autoría"
-            >
-              <Info className="w-3.5 h-3.5 text-slate-500" />
-              Aviso y Autoría
-            </button>
-          </nav>
+              <button
+                type="button"
+                onClick={() => setIsAboutModalOpen(true)}
+                className="inline-flex items-center gap-1.5 py-1 text-slate-700 hover:text-sky-700 cursor-pointer whitespace-nowrap"
+                title="Aviso de enlace compartido, responsabilidad profesional y autoría"
+              >
+                <Info className="w-3.5 h-3.5 text-slate-500" />
+                Aviso y Autoría
+              </button>
+            </nav>
+          )}
 
-          {/* Acciones principales de exportación y acceso táctil */}
+          {/* Acciones principales de exportación o cambio a herramientas técnicas */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <input
               ref={jsonInputRef}
@@ -730,25 +771,38 @@ export default function App() {
               <Sliders className="w-4 h-4" />
             </button>
 
-            <button
-              type="button"
-              onClick={handleExportPdf}
-              disabled={isExportingPdf}
-              className="min-h-[40px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-            >
-              <FileDown className="w-3.5 h-3.5" />
-              <span>{isExportingPdf ? 'PDF...' : 'Exportar PDF'}</span>
-            </button>
+            {activeWorkspace === 'curso_ergonomia' ? (
+              <button
+                type="button"
+                onClick={() => setActiveWorkspace('evaluador')}
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                <ClipboardList className="w-3.5 h-3.5" />
+                <span>Abrir Herramientas ErgoEval</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleExportPdf}
+                  disabled={isExportingPdf}
+                  className="min-h-[40px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>{isExportingPdf ? 'PDF...' : 'Exportar PDF'}</span>
+                </button>
 
-            <button
-              type="button"
-              onClick={handleExportWord}
-              disabled={isExportingWord}
-              className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-md bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
-              <span>{isExportingWord ? 'Word...' : 'Exportar Word'}</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={handleExportWord}
+                  disabled={isExportingWord}
+                  className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3 py-1.5 rounded-md bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" />
+                  <span>{isExportingWord ? 'Word...' : 'Exportar Word'}</span>
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -762,9 +816,20 @@ export default function App() {
           </div>
         </div>
 
-        {/* NIVEL 2 (ESCRITORIO, CHROME Y TABLETS): Barra dedicada de módulos con ajuste multilínea (flex-wrap), CERO recortes ocultos */}
+        {/* NIVEL 2 (OCULTO EN MODO CURSO PARA MANTENER UN AULA LIMPIA SIN 14 BOTONES DE DISTRACCIÓN) */}
+        {activeWorkspace !== 'curso_ergonomia' && (
         <div className="hidden md:block bg-slate-900 border-t border-slate-800">
           <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveWorkspace('curso_ergonomia')}
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer border transition-colors bg-sky-950 text-sky-200 border-sky-700 hover:bg-sky-900 hover:text-white"
+              title="Curso Online de Ergonomía Argentina (Kinovea, Biomecánica, RULA, REBA, Cargas, Repetitividad, Empuje, TGBH y ROSA con evaluaciones y locución)"
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Curso Ergonomía (AR)</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setActiveWorkspace('evaluador')}
@@ -965,10 +1030,11 @@ export default function App() {
             </button>
           </div>
         </div>
+        )}
       </header>
 
-      {/* AVISO DE RESPONSABILIDAD PROFESIONAL Y ADVERTENCIA DE ENLACE (oculto en celular para despejar el visor 3D superior) */}
-      {!isDisclaimerDismissed && (
+      {/* AVISO DE RESPONSABILIDAD PROFESIONAL Y ADVERTENCIA DE ENLACE (oculto en modo curso y celular para despejar el aula) */}
+      {!isDisclaimerDismissed && activeWorkspace !== 'curso_ergonomia' && (
         <div className="hidden sm:block bg-amber-50 border-b border-amber-200/90 text-amber-950 text-xs py-2 px-4 sm:px-6">
           <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -1313,6 +1379,14 @@ export default function App() {
             </Suspense>
           </ErrorBoundary>
         </main>
+      ) : activeWorkspace === 'curso_ergonomia' ? (
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-3 sm:py-6 overflow-x-hidden">
+          <ErrorBoundary>
+            <Suspense fallback={<WorkspaceLoadingCard label={workspaceLabelMap[activeWorkspace]} />}>
+              <ErgoCourseWorkspace onOpenLabTool={(w) => setActiveWorkspace(w)} />
+            </Suspense>
+          </ErrorBoundary>
+        </main>
       ) : (
         <main
           onTouchStart={onTouchStart}
@@ -1534,6 +1608,22 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveWorkspace('curso_ergonomia');
+                  setIsMobileMoreOpen(false);
+                }}
+                className={`col-span-2 min-h-[48px] px-3 py-2 rounded-md border text-left text-xs font-semibold flex items-center gap-2 ${
+                  activeWorkspace === 'curso_ergonomia'
+                    ? 'bg-sky-700 text-white border-sky-800'
+                    : 'bg-sky-50 text-sky-950 border-sky-300'
+                }`}
+              >
+                <GraduationCap className="w-4 h-4 shrink-0" />
+                <span>Curso Online de Ergonomía (Argentina · Con Locución y Examen)</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
@@ -1825,6 +1915,22 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
+              setActiveWorkspace('curso_ergonomia');
+              setIsMobileMoreOpen(false);
+            }}
+            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
+              activeWorkspace === 'curso_ergonomia'
+                ? 'text-sky-400 bg-slate-800/90'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Curso AR</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
               setActiveWorkspace('evaluador');
               setIsMobileMoreOpen(false);
             }}
@@ -1857,22 +1963,6 @@ export default function App() {
           <button
             type="button"
             onClick={() => {
-              setActiveWorkspace('video_mellizo');
-              setIsMobileMoreOpen(false);
-            }}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
-              activeWorkspace === 'video_mellizo'
-                ? 'text-teal-400 bg-slate-800/90'
-                : 'text-teal-300 hover:text-white'
-            }`}
-          >
-            <Film className="w-4 h-4" />
-            <span>Mellizo 3D</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
               setActiveWorkspace('avatar_libre');
               setIsMobileMoreOpen(false);
             }}
@@ -1891,6 +1981,7 @@ export default function App() {
             onClick={() => setIsMobileMoreOpen((prev) => !prev)}
             className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
               isMobileMoreOpen ||
+              activeWorkspace === 'video_mellizo' ||
               activeWorkspace === 'ambiente_fisico' ||
               activeWorkspace === 'medidor_angulos' ||
               activeWorkspace === 'testeo_repetitividad' ||

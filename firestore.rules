@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCourseUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'role',
+          'completedChapterIds',
+          'lastChapterId',
+          'lastSlideIndex',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'role',
+          'province',
+          'completedChapterIds',
+          'lastChapterId',
+          'lastSlideIndex',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 200
+        && data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 120
+        && data.role is string
+        && data.role in ['student', 'instructor']
+        && (!('province' in data) || (data.province is string && data.province.size() <= 80))
+        && data.completedChapterIds is list
+        && data.completedChapterIds.size() <= 20
+        && (data.completedChapterIds.size() == 0 || (data.completedChapterIds[0] is string && data.completedChapterIds[0].size() <= 64))
+        && data.lastChapterId is string
+        && data.lastChapterId.size() >= 1
+        && data.lastChapterId.size() <= 64
+        && data.lastSlideIndex is int
+        && data.lastSlideIndex >= 0
+        && data.lastSlideIndex <= 50
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChapterQuizAttempt(data, userId, chapterId) {
+      return data.keys().hasAll([
+          'userId',
+          'chapterId',
+          'score',
+          'correctCount',
+          'totalQuestions',
+          'passed',
+          'selectedAnswers',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'chapterId',
+          'score',
+          'correctCount',
+          'totalQuestions',
+          'passed',
+          'selectedAnswers',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.chapterId is string
+        && isValidId(data.chapterId)
+        && data.chapterId == chapterId
+        && data.chapterId.size() >= 2
+        && data.chapterId.size() <= 64
+        && data.score is int
+        && data.score >= 0
+        && data.score <= 100
+        && data.correctCount is int
+        && data.correctCount >= 0
+        && data.correctCount <= 20
+        && data.totalQuestions is int
+        && data.totalQuestions >= 1
+        && data.totalQuestions <= 20
+        && data.correctCount <= data.totalQuestions
+        && data.passed is bool
+        && data.selectedAnswers is list
+        && data.selectedAnswers.size() >= 1
+        && data.selectedAnswers.size() <= 20
+        && data.selectedAnswers[0] is int
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Connection check ping (single non-PII doc)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Student private profiles & course progress
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidCourseUserProfile(incoming(), userId)
+        && incoming().role == 'student'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidCourseUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'province',
+          'completedChapterIds',
+          'lastChapterId',
+          'lastSlideIndex',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      // Quiz attempts subcollection (Master Gate checks parent user profile exists)
+      match /quizAttempts/{chapterId} {
+        allow get: if isValidId(userId) && isValidId(chapterId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(chapterId)
+          && isOwner(userId)
+          && isValidChapterQuizAttempt(incoming(), userId, chapterId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(chapterId)
+          && isOwner(userId)
+          && isValidChapterQuizAttempt(incoming(), userId, chapterId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().userId == existing().userId
+          && incoming().chapterId == existing().chapterId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'score',
+            'correctCount',
+            'totalQuestions',
+            'passed',
+            'selectedAnswers',
+            'updatedAt'
+          ]);
+
+        allow delete: if false;
+      }
+    }
+  }
+}

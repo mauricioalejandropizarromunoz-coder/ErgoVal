@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "CourseUserProfile": {
+      "title": "CourseUserProfile",
+      "description": "Perfil privado del estudiante del Curso Online de Ergonomía (República Argentina) y su avance general.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "instructor"]
+        },
+        "province": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "completedChapterIds": {
+          "type": "array",
+          "description": "Lista acotada de IDs de capítulos aprobados (máximo 20)."
+        },
+        "lastChapterId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastSlideIndex": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "completedChapterIds", "lastChapterId", "lastSlideIndex", "createdAt", "updatedAt"]
+    },
+    "ChapterQuizAttempt": {
+      "title": "ChapterQuizAttempt",
+      "description": "Resultado de evaluación multiple choice de un capítulo ergonómico por estudiante.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "score": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "selectedAnswers": {
+          "type": "array",
+          "description": "Índices seleccionados por pregunta (máximo 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "chapterId", "score", "correctCount", "totalQuestions", "passed", "selectedAnswers", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CourseUserProfile" },
+      "description": "Perfil privado y progreso de capítulos del estudiante."
+    },
+    "/users/{userId}/quizAttempts/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterQuizAttempt" },
+      "description": "Intentos y calificaciones multiple choice por capítulo del estudiante."
+    }
+  }
+}
