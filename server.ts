@@ -533,10 +533,270 @@ async function startServer() {
     },
   );
 
-  app.use(express.json({ limit: '60mb' }));
+  // =========================================================================
+  // ALMACENAMIENTO DEFINITIVO DE ARCHIVOS DEL CAMPUS (PDFs, FOTOS, JSONs)
+  // =========================================================================
+  const campusUploadsDir = path.resolve(__dirname, 'public', 'assets', 'campus_uploads');
+  const campusUploadsManifestPath = path.join(campusUploadsDir, 'campus_manifest.json');
+
+  interface CampusFileRecord {
+    fileName: string;
+    originalName: string;
+    sizeBytes: number;
+    mimeType: string;
+    category: 'pdf' | 'image' | 'json' | 'document' | 'other';
+    uploadedAt: string;
+    url: string;
+    note?: string;
+  }
+
+  function sanitizeCampusFileName(rawName: string): string {
+    const base = path.basename(rawName).trim();
+    const sanitized = base
+      .replace(/[^a-zA-Z0-9.\-_]/g, '_')
+      .replace(/_{2,}/g, '_')
+      .replace(/^\.+/, '');
+    return sanitized || `archivo_${Date.now()}`;
+  }
+
+  function detectCampusFileCategory(fileName: string, mimeType: string): 'pdf' | 'image' | 'json' | 'document' | 'other' {
+    const ext = path.extname(fileName).toLowerCase();
+    if (ext === '.pdf' || mimeType.includes('pdf')) return 'pdf';
+    if (['.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.bmp', '.jfif', '.tif', '.tiff'].includes(ext) || mimeType.startsWith('image/')) return 'image';
+    if (ext === '.json' || mimeType.includes('json')) return 'json';
+    if (['.txt', '.md', '.doc', '.docx', '.csv', '.xlsx', '.xls', '.odt'].includes(ext)) return 'document';
+    return 'other';
+  }
+
+  async function readCampusManifest(): Promise<Record<string, CampusFileRecord>> {
+    try {
+      if (!fs.existsSync(campusUploadsManifestPath)) return {};
+      const raw = await fs.promises.readFile(campusUploadsManifestPath, 'utf-8');
+      const parsed = JSON.parse(raw) as Record<string, CampusFileRecord>;
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  async function writeCampusManifest(manifest: Record<string, CampusFileRecord>): Promise<void> {
+    await fs.promises.mkdir(campusUploadsDir, { recursive: true });
+    await fs.promises.writeFile(campusUploadsManifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
+    const distDir = path.resolve(__dirname, 'dist', 'assets', 'campus_uploads');
+    if (fs.existsSync(path.resolve(__dirname, 'dist'))) {
+      await fs.promises.mkdir(distDir, { recursive: true }).catch(() => undefined);
+      await fs.promises
+        .writeFile(path.join(distDir, 'campus_manifest.json'), JSON.stringify(manifest, null, 2), 'utf-8')
+        .catch(() => undefined);
+    }
+  }
+
+  async function mirrorCampusFileToDist(fileName: string, buffer: Buffer): Promise<void> {
+    const distRoot = path.resolve(__dirname, 'dist');
+    if (fs.existsSync(distRoot)) {
+      const distDir = path.join(distRoot, 'assets', 'campus_uploads');
+      await fs.promises.mkdir(distDir, { recursive: true }).catch(() => undefined);
+      await fs.promises.writeFile(path.join(distDir, fileName), buffer).catch(() => undefined);
+    }
+  }
+
+  // Subida binaria directa / streaming (hasta 250MB) para PDFs y fotos grandes
+  app.post(
+    '/api/campus/upload-raw',
+    express.raw({
+      type: ['application/octet-stream', 'application/pdf', 'image/*', 'application/json', '*/*'],
+      limit: '250mb',
+    }),
+    async (req: Request, res: Response) => {
+      try {
+        const rawBuf = req.body as Buffer;
+        if (!Buffer.isBuffer(rawBuf) || rawBuf.length === 0) {
+          res.status(400).json({ error: 'Archivo vacío o cuerpo de solicitud inválido.' });
+          return;
+        }
+        const rawFileName = decodeURIComponent(String(req.headers['x-file-name'] || 'archivo'));
+        const safeFileName = sanitizeCampusFileName(rawFileName);
+        const reqMime = String(req.headers['content-type'] || 'application/octet-stream').split(';')[0].trim();
+        const category = detectCampusFileCategory(safeFileName, reqMime);
+        const note = req.headers['x-file-note'] ? decodeURIComponent(String(req.headers['x-file-note'])) : undefined;
+
+        await fs.promises.mkdir(campusUploadsDir, { recursive: true });
+        const targetPath = path.join(campusUploadsDir, safeFileName);
+        await fs.promises.writeFile(targetPath, rawBuf);
+        await mirrorCampusFileToDist(safeFileName, rawBuf);
+
+        const record: CampusFileRecord = {
+          fileName: safeFileName,
+          originalName: rawFileName,
+          sizeBytes: rawBuf.length,
+          mimeType: reqMime,
+          category,
+          uploadedAt: new Date().toISOString(),
+          url: `/assets/campus_uploads/${safeFileName}`,
+          ...(note ? { note } : {}),
+        };
+
+        const manifest = await readCampusManifest();
+        manifest[safeFileName] = record;
+        await writeCampusManifest(manifest);
+
+        res.json({ ok: true, file: record });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : 'Error al guardar archivo en el servidor.';
+        console.error('[/api/campus/upload-raw] Error:', msg);
+        res.status(500).json({ error: msg });
+      }
+    },
+  );
+
+  app.use(express.json({ limit: '100mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ status: 'ok' });
+  });
+
+  // Endpoints REST de gestión de archivos del Campus
+  app.post('/api/campus/upload', async (req: Request, res: Response) => {
+    try {
+      const { name, dataBase64, mimeType, note } = (req.body || {}) as {
+        name?: string;
+        dataBase64?: string;
+        mimeType?: string;
+        note?: string;
+      };
+      if (!name || typeof dataBase64 !== 'string') {
+        res.status(400).json({ error: 'Faltan parámetros requeridos (name, dataBase64).' });
+        return;
+      }
+      const cleanBase64 = dataBase64.replace(/^data:[^;]+;base64,/, '');
+      const buffer = Buffer.from(cleanBase64, 'base64');
+      const safeFileName = sanitizeCampusFileName(name);
+      const category = detectCampusFileCategory(safeFileName, mimeType || '');
+
+      await fs.promises.mkdir(campusUploadsDir, { recursive: true });
+      const targetPath = path.join(campusUploadsDir, safeFileName);
+      await fs.promises.writeFile(targetPath, buffer);
+      await mirrorCampusFileToDist(safeFileName, buffer);
+
+      const record: CampusFileRecord = {
+        fileName: safeFileName,
+        originalName: name,
+        sizeBytes: buffer.length,
+        mimeType: mimeType || 'application/octet-stream',
+        category,
+        uploadedAt: new Date().toISOString(),
+        url: `/assets/campus_uploads/${safeFileName}`,
+        ...(note ? { note } : {}),
+      };
+
+      const manifest = await readCampusManifest();
+      manifest[safeFileName] = record;
+      await writeCampusManifest(manifest);
+
+      res.json({ ok: true, file: record });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error al guardar archivo.';
+      console.error('[/api/campus/upload] Error:', msg);
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  app.get('/api/campus/files', async (_req: Request, res: Response) => {
+    try {
+      await fs.promises.mkdir(campusUploadsDir, { recursive: true });
+      const manifest = await readCampusManifest();
+      const diskFiles = await fs.promises.readdir(campusUploadsDir);
+
+      const fileList: CampusFileRecord[] = [];
+      for (const f of diskFiles) {
+        if (f === 'campus_manifest.json' || f.startsWith('.')) continue;
+        const fullPath = path.join(campusUploadsDir, f);
+        try {
+          const stat = await fs.promises.stat(fullPath);
+          if (!stat.isFile()) continue;
+
+          if (manifest[f]) {
+            fileList.push(manifest[f]);
+          } else {
+            const cat = detectCampusFileCategory(f, '');
+            fileList.push({
+              fileName: f,
+              originalName: f,
+              sizeBytes: stat.size,
+              mimeType:
+                cat === 'pdf'
+                  ? 'application/pdf'
+                  : cat === 'json'
+                    ? 'application/json'
+                    : 'application/octet-stream',
+              category: cat,
+              uploadedAt: stat.mtime.toISOString(),
+              url: `/assets/campus_uploads/${f}`,
+            });
+          }
+        } catch {
+          // ignore unreadable
+        }
+      }
+
+      fileList.sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
+      res.json({ files: fileList });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error al listar archivos del campus.';
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  app.delete('/api/campus/files/:fileName', async (req: Request, res: Response) => {
+    try {
+      const rawFileName = String(req.params.fileName || '');
+      const safeFileName = sanitizeCampusFileName(rawFileName);
+      const targetPath = path.join(campusUploadsDir, safeFileName);
+
+      if (fs.existsSync(targetPath)) {
+        await fs.promises.unlink(targetPath).catch(() => undefined);
+      }
+      const distTarget = path.resolve(__dirname, 'dist', 'assets', 'campus_uploads', safeFileName);
+      if (fs.existsSync(distTarget)) {
+        await fs.promises.unlink(distTarget).catch(() => undefined);
+      }
+
+      const manifest = await readCampusManifest();
+      delete manifest[safeFileName];
+      await writeCampusManifest(manifest);
+
+      res.json({ ok: true, fileName: safeFileName });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Error al eliminar archivo.';
+      res.status(500).json({ error: msg });
+    }
+  });
+
+  app.get('/api/campus/files/:fileName/content', async (req: Request, res: Response) => {
+    try {
+      const rawFileName = String(req.params.fileName || '');
+      const safeFileName = sanitizeCampusFileName(rawFileName);
+      const targetPath = path.join(campusUploadsDir, safeFileName);
+      if (!fs.existsSync(targetPath)) {
+        res.status(404).json({ error: 'Archivo no encontrado en el servidor.' });
+        return;
+      }
+      const stat = await fs.promises.stat(targetPath);
+      if (stat.size > 15 * 1024 * 1024) {
+        res.status(413).json({ error: 'El archivo es demasiado grande para previsualización textual directa.' });
+        return;
+      }
+      const raw = await fs.promises.readFile(targetPath, 'utf-8');
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        // no es JSON
+      }
+      res.json({ fileName: safeFileName, isJson: parsed !== null, parsed, text: raw.slice(0, 150000) });
+    } catch (err: unknown) {
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Error al leer archivo.' });
+    }
   });
 
   // =========================================================================
@@ -1979,6 +2239,10 @@ CONVENCIÓN GONIOMÉTRICA OBLIGATORIA DEL AVATAR 3D (0° = posición anatómica 
       res.setHeader('Content-Type', 'model/gltf-binary');
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (filePath.endsWith('.pdf')) {
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
     } else if (filePath.includes(`${path.sep}assets${path.sep}`) || filePath.endsWith('.mp4')) {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'public, max-age=86400');

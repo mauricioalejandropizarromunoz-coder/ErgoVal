@@ -28,6 +28,7 @@ import {
   ExternalLink,
   FileCode,
   GraduationCap,
+  UploadCloud,
 } from 'lucide-react';
 import {
   DisplayPreferences,
@@ -662,6 +663,15 @@ export default function App() {
                 <Sliders className="w-3.5 h-3.5 text-sky-600" />
                 Visualización
               </button>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-campus-upload-modal'))}
+                className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer whitespace-nowrap shadow-xs border border-amber-600 transition-colors"
+                title="Subir archivos (PDF, fotos, JSON) al campus"
+              >
+                <UploadCloud className="w-3.5 h-3.5 text-slate-950" />
+                <span>Subir Material (Temporal)</span>
+              </button>
             </nav>
           ) : (
             <nav className="hidden lg:flex items-center gap-3 text-xs font-medium text-slate-600 flex-wrap justify-center">
@@ -772,14 +782,26 @@ export default function App() {
             </button>
 
             {activeWorkspace === 'curso_ergonomia' ? (
-              <button
-                type="button"
-                onClick={() => setActiveWorkspace('evaluador')}
-                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-              >
-                <ClipboardList className="w-3.5 h-3.5" />
-                <span>Abrir Herramientas ErgoEval</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-campus-upload-modal'))}
+                  className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-xs border border-amber-600"
+                  title="Subir archivos PDF, fotos o JSON para el campus"
+                >
+                  <UploadCloud className="w-3.5 h-3.5 text-slate-950" />
+                  <span>Subir Material (Temporal)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveWorkspace('evaluador')}
+                  className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  <ClipboardList className="w-3.5 h-3.5" />
+                  <span>Abrir Herramientas ErgoEval</span>
+                </button>
+              </div>
             ) : (
               <>
                 <button

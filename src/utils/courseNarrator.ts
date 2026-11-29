@@ -1,5 +1,6 @@
-// Locutor pedagógico gratuito e ilimitado mediante Web Speech API (window.speechSynthesis)
-// Diseñado con segmentación por oraciones y pausas naturales para voz clara y pausada en español rioplatense/latino.
+// Locutor pedagógico humano de alta fidelidad mediante Web Speech API (window.speechSynthesis)
+// Diseñado con normalización fonética rioplatense/latinoamericana, segmentación por grupos de respiración
+// y pausas naturales para evitar entonación robótica en el campus universitario.
 
 export interface NarratorVoiceOption {
   voiceURI: string;
@@ -17,25 +18,46 @@ export interface NarratorProgressState {
 }
 
 export function isSpeechSynthesisSupported(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  return (
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof SpeechSynthesisUtterance !== 'undefined'
+  );
 }
 
 export function listSpanishVoices(): NarratorVoiceOption[] {
   if (!isSpeechSynthesisSupported()) return [];
   const voices = window.speechSynthesis.getVoices();
   const spanish = voices.filter((v) => v.lang.toLowerCase().startsWith('es'));
+
   const scoreVoice = (v: SpeechSynthesisVoice): number => {
     const l = v.lang.toLowerCase();
     const n = v.name.toLowerCase();
     let s = 0;
-    if (l.includes('es-ar')) s += 50;
-    else if (l.includes('es-419') || l.includes('es-uy') || l.includes('es-cl')) s += 38;
-    else if (l.includes('es-mx') || l.includes('es-us')) s += 30;
+    // Preferencia por acento argentino rioplatense y latinoamericano neutro
+    if (l.includes('es-ar')) s += 60;
+    else if (l.includes('es-419') || l.includes('es-uy') || l.includes('es-cl')) s += 45;
+    else if (l.includes('es-mx') || l.includes('es-us')) s += 35;
     else if (l.includes('es-es')) s += 20;
-    if (n.includes('natural') || n.includes('google') || n.includes('microsoft')) s += 15;
-    if (n.includes('elena') || n.includes('tomas') || n.includes('sabina') || n.includes('paulina') || n.includes('monica')) s += 8;
+
+    // Voces neurales / naturales de alta fidelidad
+    if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 30;
+    if (n.includes('google') || n.includes('microsoft')) s += 20;
+    if (
+      n.includes('elena') ||
+      n.includes('tomas') ||
+      n.includes('sabina') ||
+      n.includes('paulina') ||
+      n.includes('diego') ||
+      n.includes('jorge') ||
+      n.includes('gonzalo') ||
+      n.includes('monica')
+    ) {
+      s += 15;
+    }
     return s;
   };
+
   return [...spanish]
     .sort((a, b) => scoreVoice(b) - scoreVoice(a))
     .map((v) => ({
@@ -46,69 +68,122 @@ export function listSpanishVoices(): NarratorVoiceOption[] {
     }));
 }
 
-export function splitPedagogicalSentences(rawScript: string): string[] {
-  const normalized = rawScript
-    .replace(/\s+/g, ' ')
-    // Reemplazo de autores en inglés/complejos por fórmulas claras en español
-    .replace(/McAtamney\s*(?:&|y)\s*Corlett/gi, 'los autores del método RULA')
-    .replace(/McAtamney/gi, 'los autores del método RULA')
-    .replace(/Hignett\s*(?:&|y)\s*McAtamney/gi, 'los autores del método REBA')
-    .replace(/Hignett/gi, 'los autores del método REBA')
-    .replace(/Karhu,?\s*Härkönen\s*(?:&|y)\s*Kuorinka/gi, 'los creadores del método OWAS')
-    .replace(/Colombini\s*(?:&|y)\s*Occhipinti/gi, 'los creadores del método OCRA')
-    .replace(/Moore\s*(?:&|y)\s*Garg/gi, 'los creadores del método J-S-I')
-    .replace(/Waters,?\s*Putz-Anderson\s*(?:&|y)\s*Garg/gi, 'los autores de la ecuación de levantamiento')
-    .replace(/Sonne,?\s*Villalta\s*(?:&|y)\s*Andrews/gi, 'los creadores del método ROSA')
-    .replace(/Snook\s*(?:&|y)\s*Ciriello/gi, 'Snook y Ciriello')
-    // Fonética de métodos y siglas para que el sintetizador no las deletree mal
-    .replace(/\bNIOSH\b/g, 'Naiosh')
-    .replace(/\bL5[\-–\/]S1\b/gi, 'L cinco S uno')
-    .replace(/\bTGBH\b/g, 'T-G-B-H')
-    .replace(/\bWBGT\b/g, 'índice de temperatura de globo y bulbo húmedo')
-    .replace(/\bPMV\b/g, 'voto medio estimado P-M-V')
-    .replace(/\bPPD\b/g, 'porcentaje de insatisfechos P-P-D')
-    .replace(/\bIRAM\b/g, 'norma I-R-A-M')
-    .replace(/\bt_bh\b/g, 'temperatura de bulbo húmedo')
-    .replace(/\bt_g\b/g, 'temperatura de globo negro')
-    .replace(/\bt_a\b/g, 'temperatura seca del aire')
-    .replace(/\bPVD\b/g, 'pantallas de visualización de datos')
-    .replace(/\bSRT\b/g, 'S-R-T')
-    .replace(/\bMTESS\b/g, 'Ministerio de Trabajo')
-    .replace(/\bRes\.\s*MTESS\s*295\/03\b/gi, 'Resolución 295 del Ministerio de Trabajo')
-    .replace(/\bRes\.\s*SRT\s*886\/15\b/gi, 'Resolución 886 de la Superintendencia de Riesgos del Trabajo')
-    .replace(/\bRes\.\s*SRT\s*3345\/15\b/gi, 'Resolución 3345 de la S-R-T')
-    .replace(/\bRes\.\s*SRT\s*42\/2018\b/gi, 'Resolución 42 del año 2018')
-    .replace(/\bRes\.\s*SIyC\s*236\/2024\b/gi, 'Resolución 236 del año 2024')
-    .replace(/\bDec\.\s*351\/79\b/gi, 'Decreto 351 de 1979')
-    .replace(/\bLey\s*19\.587\b/gi, 'Ley 19587')
-    .replace(/\bkgf\b/gi, 'kilogramos fuerza')
-    .replace(/\bLPR\b/g, 'límite de peso recomendado')
-    .replace(/\bIL\b/g, 'índice de levantamiento')
-    .replace(/\bkg\b/g, 'kilos')
-    .replace(/\bcm\b/g, 'centímetros')
-    .replace(/(\d+)°/g, '$1 grados')
-    .trim();
+/**
+ * Normalización fonética y segmentación por cadencia humana.
+ * Transforma siglas, citas de autores y expresiones técnicas en enunciados
+ * fluidos que el sintetizador pronuncia sin tartamudear ni deletrear erráticamente.
+ */
+export function humanizeSpeechText(raw: string): string {
+  if (!raw) return '';
 
+  return (
+    raw
+      // Espaciado y guiones
+      .replace(/\r\n|\r|\n/g, ' ')
+      .replace(/\s+/g, ' ')
+      // Autores y denominaciones fonéticas
+      .replace(/McAtamney\s*(?:&|y)\s*Corlett/gi, 'McAtamney y Corlett, creadores de RULA')
+      .replace(/Hignett\s*(?:&|y)\s*McAtamney/gi, 'Hignett y McAtamney, creadores de REBA')
+      .replace(/Karhu,?\s*Härkönen\s*(?:&|y)\s*Kuorinka/gi, 'los creadores de OWAS')
+      .replace(/Colombini\s*(?:&|y)\s*Occhipinti/gi, 'Colombini y Occhipinti, creadores de OCRA')
+      .replace(/Moore\s*(?:&|y)\s*Garg/gi, 'Moore y Garg, creadores del Job Strain Index')
+      .replace(/Waters,?\s*Putz-Anderson\s*(?:&|y)\s*Garg/gi, 'los autores de la ecuación de NIOSH')
+      .replace(/Sonne,?\s*Villalta\s*(?:&|y)\s*Andrews/gi, 'Sonne, Villalta y Andrews, creadores de ROSA')
+      .replace(/Snook\s*(?:&|y)\s*Ciriello/gi, 'Snook y Ciriello')
+      .replace(/Snuuk\s*(?:&|y)\s*Siriélo/gi, 'Snook y Ciriello')
+
+      // Métodos y términos ergonómicos
+      .replace(/\bKinóvea\b/gi, 'Kinóvea')
+      .replace(/\bKinovea\b/gi, 'Kinóvea')
+      .replace(/\bRULA\b/g, 'Rula')
+      .replace(/\bREBA\b/g, 'Réba')
+      .replace(/\bOWAS\b/g, 'Ouás')
+      .replace(/\bOuás\b/g, 'Ouás')
+      .replace(/\bNIOSH\b/g, 'Naiosh')
+      .replace(/\bNáiosh\b/g, 'Naiosh')
+      .replace(/\bOCRA\b/g, 'Ókra')
+      .replace(/\bÓkra\b/g, 'Ókra')
+      .replace(/\bJSI\b/g, 'Jota Ese I')
+      .replace(/\bJ-S-I\b/g, 'Jota Ese I')
+      .replace(/\bNAM\b/g, 'Nam')
+      .replace(/\bROSA\b/g, 'Rosa')
+      .replace(/\bFanger\b/gi, 'Fánguer')
+      .replace(/\bFánguer\b/gi, 'Fánguer')
+      .replace(/\bOSHA\b/g, 'Ósha')
+      .replace(/\bÓsha\b/g, 'Ósha')
+
+      // Anatomía y columnas
+      .replace(/\bL5[\-–\/]S1\b/gi, 'ele cinco, ese uno')
+      .replace(/\bL4[\-–\/]L5\b/gi, 'ele cuatro, ele cinco')
+      .replace(/\bL4\b/gi, 'ele cuatro')
+      .replace(/\bL5\b/gi, 'ele cinco')
+      .replace(/\bS1\b/gi, 'ese uno')
+
+      // Normativa argentina (ampliación fonética pausada)
+      .replace(/\bSRT\b/g, 'S-R-T')
+      .replace(/\bese erre te\b/gi, 'S-R-T')
+      .replace(/\bMTESS\b/g, 'Ministerio de Trabajo')
+      .replace(/\bRes\.\s*SRT\s*886\/15\b/gi, 'Resolución 886 de 2015 de la S-R-T')
+      .replace(/\bRes\.\s*886\/15\b/gi, 'Resolución 886 de 2015')
+      .replace(/\bRes\.\s*SRT\s*3345\/15\b/gi, 'Resolución 3345 de 2015 de la S-R-T')
+      .replace(/\bRes\.\s*3345\/15\b/gi, 'Resolución 3345 de 2015')
+      .replace(/\bRes\.\s*MTESS\s*295\/03\b/gi, 'Resolución 295 de 2003 del Ministerio de Trabajo')
+      .replace(/\bRes\.\s*295\/03\b/gi, 'Resolución 295 de 2003')
+      .replace(/\bRes\.\s*SRT\s*42\/2018\b/gi, 'Resolución 42 de 2018')
+      .replace(/\bRes\.\s*SIyC\s*236\/2024\b/gi, 'Resolución 236 de 2024 de Comercio')
+      .replace(/\bDec\.\s*351\/79\b/gi, 'Decreto 351 de 1979')
+      .replace(/\bLey\s*19\.587\b/gi, 'Ley 19587 de Higiene y Seguridad')
+
+      // Unidades físicas y métricas
+      .replace(/\bTGBH\b/g, 'T-G-B-H')
+      .replace(/\bWBGT\b/g, 'índice T-G-B-H de temperatura de globo y bulbo húmedo')
+      .replace(/\bPMV\b/g, 'voto medio estimado P-M-V')
+      .replace(/\bPPD\b/g, 'porcentaje de personas insatisfechas P-P-D')
+      .replace(/\bISO\s*7730\b/gi, 'norma ISO 7730')
+      .replace(/\bISO\s*11228\b/gi, 'norma ISO 11228')
+      .replace(/\bIRAM\b/g, 'norma I-R-A-M')
+      .replace(/\bPVD\b/g, 'pantallas de visualización de datos')
+      .replace(/\bkgf\b/gi, 'kilogramos fuerza')
+      .replace(/\bkg\b/gi, 'kilos')
+      .replace(/\bcm\b/gi, 'centímetros')
+      .replace(/(\d+)\s*N\b/g, '$1 newtons')
+      .replace(/(\d+)\s*°C/g, '$1 grados Celsius')
+      .replace(/(\d+)°/g, '$1 grados')
+      .replace(/(\d+)\s*%/g, '$1 por ciento')
+
+      // Viñetas y separadores
+      .replace(/\s*·\s*/g, '. ')
+      .replace(/\s*;\s*/g, '. ')
+      .replace(/\s*–\s*|\s*—\s*/g, ', ')
+      .trim()
+  );
+}
+
+export function splitPedagogicalSentences(rawScript: string): string[] {
+  const normalized = humanizeSpeechText(rawScript);
   if (!normalized) return [];
 
-  const rawSegments = normalized.split(/(?<=[.!?;:])\s+/);
+  // Separar en oraciones principales
+  const rawSegments = normalized.split(/(?<=[.!?:])\s+/);
   const chunks: string[] = [];
 
   for (const seg of rawSegments) {
     const clean = seg.trim();
     if (!clean) continue;
-    if (clean.length <= 165) {
+
+    // Segmentos óptimos de respiración (máx ~140 caracteres)
+    if (clean.length <= 140) {
       chunks.push(clean);
     } else {
-      // Dividir frases muy largas en pausas de coma para evitar cortes de Chrome TTS
-      const subParts = clean.split(/(?<=,)\s+/);
+      // Subdividir oraciones largas en pausas de comas naturales
+      const commaParts = clean.split(/(?<=,)\s+/);
       let acc = '';
-      for (const p of subParts) {
-        if ((acc + ' ' + p).trim().length > 155 && acc.trim().length > 0) {
+      for (const part of commaParts) {
+        if ((acc + ' ' + part).trim().length > 130 && acc.trim().length > 0) {
           chunks.push(acc.trim());
-          acc = p;
+          acc = part;
         } else {
-          acc = acc ? `${acc} ${p}` : p;
+          acc = acc ? `${acc} ${part}` : part;
         }
       }
       if (acc.trim()) chunks.push(acc.trim());
@@ -121,7 +196,7 @@ export function splitPedagogicalSentences(rawScript: string): string[] {
 export class PedagogicalCourseNarrator {
   private chunks: string[] = [];
   private currentIdx = 0;
-  private rate = 0.86; // Cadencia pausada y didáctica por defecto
+  private rate = 0.88; // Cadencia pausada, clara y didáctica (cadencia docente)
   private voiceURI = '';
   private status: 'idle' | 'speaking' | 'paused' = 'idle';
   private runToken = 0;
@@ -138,11 +213,19 @@ export class PedagogicalCourseNarrator {
   }
 
   public setRate(nextRate: number): void {
-    this.rate = Math.max(0.65, Math.min(1.25, nextRate));
+    this.rate = Math.max(0.7, Math.min(1.2, nextRate));
+  }
+
+  public getRate(): number {
+    return this.rate;
   }
 
   public setVoiceURI(uri: string): void {
     this.voiceURI = uri;
+  }
+
+  public getVoiceURI(): string {
+    return this.voiceURI;
   }
 
   public speakScript(script: string, startIndex = 0): void {
@@ -188,6 +271,26 @@ export class PedagogicalCourseNarrator {
     if (!silent) this.emitState();
   }
 
+  public jumpToChunk(idx: number): void {
+    if (idx < 0 || idx >= this.chunks.length) return;
+    const wasSpeaking = this.status === 'speaking';
+    this.stop(true);
+    this.currentIdx = idx;
+    if (wasSpeaking) {
+      this.status = 'speaking';
+      this.runToken += 1;
+      const token = this.runToken;
+      this.emitState();
+      this.speakCurrentChunk(token);
+    } else {
+      this.emitState();
+    }
+  }
+
+  public getChunks(): string[] {
+    return this.chunks;
+  }
+
   private clearTimer(): void {
     if (this.pauseTimer !== null) {
       window.clearTimeout(this.pauseTimer);
@@ -228,8 +331,9 @@ export class PedagogicalCourseNarrator {
     } else {
       utterance.lang = 'es-AR';
     }
+
     utterance.rate = this.rate;
-    utterance.pitch = 0.96;
+    utterance.pitch = 1.0; // Tono natural docente
     utterance.volume = 1;
 
     utterance.onend = () => {
@@ -242,11 +346,11 @@ export class PedagogicalCourseNarrator {
         this.onFinished?.();
         return;
       }
-      // Pausa breve didáctica entre oraciones (280 ms)
+      // Pausa natural de respiración pedagógica (320 ms) entre frases
       this.pauseTimer = window.setTimeout(() => {
         this.emitState();
         this.speakCurrentChunk(token);
-      }, 280);
+      }, 320);
     };
 
     utterance.onerror = () => {

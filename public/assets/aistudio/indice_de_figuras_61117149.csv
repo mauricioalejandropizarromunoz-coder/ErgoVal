@@ -1,0 +1,52 @@
+semana,figura,archivo,pie_de_figura,fuente
+1,1.3,S01_Fig1.3_par_s01.jpg,Figura 1.3. Izquierda: levantamiento manual desde el piso (peligro). Derecha: el mismo trabajo con una mesa elevadora (control en el origen).,
+2,2.1,S02_Fig2.1_par_s02.jpg,"Figura 2.1. Izquierda: cámara oblicua, el brazo no se ve en verdadera magnitud (incorrecto). Derecha: perfil lateral puro con plomada y cinta de referencia (correcto).",
+2,2.2,S02_Fig2.2_sagital.png,Figura 2.2. El plano sagital divide el cuerpo en lado derecho e izquierdo. La flexión y la extensión ocurren en este plano: por eso se filma desde el costado.,
+3,3.1,S03_Fig3.1_par_s03.jpg,Figura 3.1. Izquierda: carga lejos del cuerpo con el tronco inclinado. Derecha: carga pegada al cuerpo con el tronco erguido.,
+3,3.2,S03_Fig3.2_compresion.png,"Figura 3.2. Fuerza de compresión sobre el disco L5/S1 según la distancia de la carga al cuerpo: cuanto más lejos, mayor el brazo de palanca y mayor la compresión sobre el disco. Los valores de la figura son de referencia; el modelo del cuadro siguiente es didáctico y puede diferir.",
+4,4.1,S04_Fig4.1_brazo.png,"Figura 4.1. Brazo: zonas de 20° de extensión a 20° de flexión (1 punto), 20° a 45° (2), 45° a 90° (3) y más de 90° (4), medidas respecto del eje del tronco.",
+4,4.10,S04_Fig4.10_piernas.png,Figura 4.10. Piernas: bien apoyadas con peso simétrico (1); sin apoyo firme o peso asimétrico (2).,
+4,4.12,S04_Fig4.12_owas_brazos.png,"Figura 4.12. OWAS, código de brazos: uno por encima del nivel del hombro (2) o ambos (3).",
+4,4.12,S04_Fig4.12_par_s04.jpg,"Figura 4.12. Postura de inserción, perfil derecho. Izquierda: situación inicial (taburete sin respaldo, placa plana sobre la mesa). Derecha: situación propuesta (silla con respaldo y placa en atril).",
+4,4.13,S04_Fig4.13_owas_piernas.png,"Figura 4.13. OWAS, posturas de las piernas: en cuclillas, de rodillas, de pie y caminando.",
+4,4.13,S04_Fig4.13_s04_propuesto.jpg,Figura 4.13. Operario que deposita una caja de 3 kg en una cinta transportadora ubicada por encima de sus hombros (ejercicio propuesto).,
+4,4.14,S04_Fig4.14_owas_carga.png,"Figura 4.14. OWAS, código de carga: hasta 10 kg (1), de 10 a 20 kg (2) y más de 20 kg (3).",
+4,4.2,S04_Fig4.2_brazomod.png,"Figura 4.2. Modificadores del brazo: hombro elevado (+1), brazo abducido (+1) y brazo apoyado (−1).",
+4,4.3,S04_Fig4.3_muneca.png,"Figura 4.3. Muñeca: neutra (1), de 0° a 15° de flexión o extensión (2) y más de 15° (3).",
+4,4.4,S04_Fig4.4_desv.png,Figura 4.4. Desviación radial o cubital de la muñeca: suma 1 punto.,
+4,4.5,S04_Fig4.5_giro.png,Figura 4.5. Giro de la muñeca (pronación o supinación): rango medio (1) o extremo (2).,
+4,4.6,S04_Fig4.6_cuello.png,"Figura 4.6. Cuello: de 0° a 10° (1), de 10° a 20° (2), más de 20° (3) y extensión (4).",
+4,4.7,S04_Fig4.7_cuellomod.png,Figura 4.7. Modificadores del cuello: rotación (+1) e inclinación lateral (+1).,
+4,4.8,S04_Fig4.8_tronco.png,"Figura 4.8. Tronco: sentado y apoyado (1), de 0° a 20° (2), de 20° a 60° (3) y más de 60° (4).",
+4,4.9,S04_Fig4.9_troncomod.png,Figura 4.9. Modificadores del tronco: torsión (+1) e inclinación lateral (+1).,
+5,5.1,S05_Fig5.1_r_tronco.png,"Figura 5.1. REBA, tronco: erguido (1), flexión o extensión de 0° a 20° (2), de 20° a 60° (3) y más de 60° (4).",
+5,5.2,S05_Fig5.2_r_troncomod.png,Figura 5.2. Modificadores del tronco: torsión o inclinación lateral (+1).,
+5,5.3,S05_Fig5.3_r_cuello.png,"Figura 5.3. REBA, cuello: flexión de 0° a 20° (1); más de 20° o extensión (2).",
+5,5.4,S05_Fig5.4_r_piernas.png,"Figura 5.4. REBA, piernas: sentado o con apoyo bilateral (1); apoyo unilateral o inestable (2).",
+5,5.5,S05_Fig5.5_r_flexpierna.png,Figura 5.5. Flexión de rodilla: +1 entre 30° y 60°; +2 si supera 60°. Observe la línea que prolonga el eje del muslo: el ángulo se mide contra esa prolongación.,
+5,5.6,S05_Fig5.6_r_brazo.png,"Figura 5.6. REBA, brazo: zonas de 1 a 4 puntos respecto del eje del tronco.",
+5,5.7,S05_Fig5.7_r_brazomod.png,"Figura 5.7. Modificadores del brazo: hombro elevado, brazo abducido o rotado (+1) y brazo apoyado (−1).",
+5,5.8,S05_Fig5.8_r_muneca.png,"Figura 5.8. REBA, muñeca: flexión o extensión de 0° a 15° (1); más de 15° (2).",
+5,5.9,S05_Fig5.9_par_s05.jpg,Figura 5.9. Izquierda: descarga desde un pallet en el piso (tronco inclinado con torsión). Derecha: pallet elevado y alineado con la cinta.,
+6,6.1,S06_Fig6.1_par_s06.jpg,"Figura 6.1. Izquierda: caja lejos del cuerpo, desde un pallet bajo y con giro del tronco. Derecha: pallet elevado, caja cerca del cuerpo y sin giro.",
+6,6.2,S06_Fig6.2_niosh_hv.png,Figura 6.2. Distancia horizontal (H) y altura vertical (V) en el origen (O) y el destino (D). Máximos: 63 cm de alcance horizontal y 175 cm de altura.,
+6,6.3,S06_Fig6.3_niosh_da.png,Figura 6.3. Desplazamiento vertical D (vista lateral) y ángulo de asimetría A (vista superior).,
+6,6.4,S06_Fig6.4_niosh_agarre.png,"Figura 6.4. Calidad del agarre: bueno (CM = 1,00), regular (0,95 con V menor de 75 cm) y malo (0,90).",
+7,7.1,S07_Fig7.1_par_s07.jpg,"Figura 7.1. Empuje de un carro con dinamómetro en el agarre. Izquierda: ruedas pequeñas y agarre bajo, con el tronco muy inclinado. Derecha: ruedas grandes y manija a la altura de la cintura.",
+8,8.2,S08_Fig8.2_par_s08.jpg,Figura 8.2. Izquierda: la operaria toma las piezas con el brazo elevado. Derecha: puesto regulable con el material al alcance y el brazo cerca del cuerpo.,
+8,8.3,S08_Fig8.3_ocra_codo.png,"Figura 8.3. Posturas del hombro y del codo consideradas en OCRA (flexión, abducción, extensión, rotación del antebrazo).",
+8,8.4,S08_Fig8.4_ocra_muneca.png,Figura 8.4. Posturas de la muñeca consideradas en OCRA: flexión o extensión y desviación radial o cubital.,
+9,9.1,S09_Fig9.1_par_s09.jpg,"Figura 9.1. Izquierda: trabajo frente a un horno abierto, con el instrumento de medición del WBGT a su lado. Derecha: el mismo puesto con pantalla reflectante, extracción, ventilador y agua.",
+9,9.2,S09_Fig9.2_wbgt.png,"Figura 9.2. Instrumento de medición del WBGT (TGBH): termómetro de globo, bulbo húmedo natural y bulbo seco, con las dos fórmulas según haya o no carga solar.",
+9,9.3,S09_Fig9.3_fanger.png,"Figura 9.3. Variables del método de Fanger: seis variables (temperatura del aire, temperatura radiante, velocidad del aire, humedad, actividad y ropa) determinan el balance térmico y los índices PMV y PPD.",
+9,9.4,S09_Fig9.4_pmv.png,"Figura 9.4. Relación entre el voto medio estimado (PMV) y el porcentaje de personas insatisfechas (PPD): el mínimo es 5 % con PMV = 0, y el límite de confort es 10 %.",
+10,10.1,S10_Fig10.1_rosa_flow.png,Figura 10.1. Diagrama de flujo del método ROSA: tablas A a E y factor de tiempo de uso diario.,"Fuente: INSST, NTP 1173 (2022)."
+10,10.10,S10_Fig10.10_par_s10.jpg,"Figura 10.10. Puesto de oficina, perfil derecho. Izquierda: situación inicial (taburete alto sin respaldo, pies sin apoyo, monitor bajo). Derecha: situación mejorada (silla regulable con respaldo y reposabrazos, apoyapiés, monitor a la altura de los ojos).",
+10,10.2,S10_Fig10.2_rosa_A1.png,Figura 10.2. Silla: puntuación de la altura del asiento (A-1).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.3,S10_Fig10.3_rosa_A2.png,Figura 10.3. Silla: puntuación de la profundidad del asiento (A-2).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.4,S10_Fig10.4_rosa_A3.png,Figura 10.4. Silla: puntuación de los reposabrazos (A-3).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.5,S10_Fig10.5_rosa_A4.png,Figura 10.5. Silla: puntuación del respaldo (A-4).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.6,S10_Fig10.6_rosa_B1.png,Figura 10.6. Teléfono (B-1).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.7,S10_Fig10.7_rosa_B2.png,Figura 10.7. Pantalla (B-2).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.8,S10_Fig10.8_rosa_C1.png,Figura 10.8. Ratón (C-1).,"Fuente: INSST, NTP 1173 (2022)."
+10,10.9,S10_Fig10.9_rosa_C2.png,Figura 10.9. Teclado (C-2).,"Fuente: INSST, NTP 1173 (2022)."

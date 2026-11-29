@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, Layers, Sparkles } from 'lucide-react';
+import { Eye, Layers, Maximize2, Sparkles, X } from 'lucide-react';
 import { CourseVisualPlate, type CourseVisualPlateId } from './ErgoVisualPedagogy';
 
 export type CourseAnnotationKind =
@@ -32,6 +32,7 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
   const [imgBroken, setImgBroken] = useState(false);
   const [showOverlay, setShowOverlay] = useState(true);
   const [kinoveaShowWrong, setKinoveaShowWrong] = useState(false);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
 
   const leverForceN = Math.round((biomechLoadKg * 9.81 * (biomechDistCm / 100)) / 0.05);
   const isPureSchematic = src.startsWith('diagram:');
@@ -94,11 +95,23 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
               <span>{showOverlay ? 'Ocultar cotas' : 'Mostrar cotas'}</span>
             </button>
           )}
+
+          {!isPureSchematic && (
+            <button
+              type="button"
+              onClick={() => setIsZoomOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-medium border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 hover:text-white cursor-pointer transition-colors whitespace-nowrap"
+              title="Ver imagen completa sin recortes"
+            >
+              <Maximize2 className="w-3 h-3 text-sky-400" />
+              <span>Ver completa</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Lienzo de imagen o esquema técnico 100% en español */}
-      <div className={`relative w-full ${isPureSchematic ? 'bg-slate-50' : 'aspect-video bg-slate-950'} select-none overflow-hidden`}>
+      {/* Lienzo de imagen o esquema técnico 100% en español sin recortes */}
+      <div className={`relative w-full ${isPureSchematic ? 'bg-slate-50' : 'bg-slate-950 min-h-[280px] max-h-[500px] flex items-center justify-center p-2'} select-none overflow-hidden`}>
         {isPureSchematic && annotationKind === 'seleccion_metodo_flujo' ? (
           <svg
             viewBox="0 0 1000 540"
@@ -254,7 +267,9 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
             alt={alt}
             referrerPolicy="no-referrer"
             onError={() => setImgBroken(true)}
-            className="w-full h-full object-cover"
+            onClick={() => setIsZoomOpen(true)}
+            className="max-h-[470px] w-auto max-w-full object-contain mx-auto block cursor-zoom-in transition-transform hover:opacity-95"
+            title="Hacé clic para ampliar y ver la imagen completa al 100%"
           />
         )}
 
@@ -567,6 +582,57 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
       <figcaption className="px-4 py-2.5 bg-slate-950 border-t border-slate-800 text-xs text-slate-300">
         {caption}
       </figcaption>
+
+      {/* Lightbox a pantalla completa al hacer clic en Ver completa o en la imagen */}
+      {isZoomOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setIsZoomOpen(false)}
+        >
+          <div
+            className="bg-slate-900 border border-slate-700 rounded-xl max-w-5xl w-full max-h-[95vh] overflow-hidden flex flex-col shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs text-white">
+              <span className="font-semibold truncate max-w-xl text-sky-300">{caption || alt}</span>
+              <button
+                type="button"
+                onClick={() => setIsZoomOpen(false)}
+                className="p-1 hover:bg-slate-800 rounded text-slate-400 hover:text-white cursor-pointer"
+                title="Cerrar vista completa"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-4 bg-slate-950/90 flex-1 flex items-center justify-center overflow-auto min-h-[350px] max-h-[78vh]">
+              <img
+                src={src}
+                alt={alt}
+                className="max-h-[75vh] w-auto max-w-full object-contain mx-auto"
+              />
+            </div>
+            <div className="px-4 py-2.5 bg-slate-950 border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between">
+              <span className="text-[11px] text-slate-400">{caption}</span>
+              <div className="flex items-center gap-2">
+                <a
+                  href={src}
+                  download
+                  className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-white rounded font-medium text-xs cursor-pointer inline-flex items-center gap-1"
+                >
+                  Descargar
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsZoomOpen(false)}
+                  className="px-3 py-1 bg-sky-700 hover:bg-sky-600 text-white rounded font-medium text-xs cursor-pointer"
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </figure>
   );
 };

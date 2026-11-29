@@ -1,0 +1,1282 @@
+[
+ {
+  "semana": 1,
+  "titulo": "Fundamentos, factores de riesgo y selección del método",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "¿Cuál es el propósito principal de una evaluación ergonómica?",
+    "opciones": [
+     "Determinar con datos si el puesto expone a riesgo de lesión y qué corregir primero",
+     "Seleccionar al trabajador más apto para el puesto",
+     "Calcular el costo de las licencias por enfermedad",
+     "Completar las planillas exigidas por la normativa"
+    ],
+    "correcta": "a",
+    "explicacion": "La evaluación responde con datos si hay riesgo y qué cambiar; la planilla solo lo registra."
+   },
+   {
+    "n": 2,
+    "pregunta": "¿Qué norma aprueba el Protocolo de Ergonomía con planillas?",
+    "opciones": [
+     "Res. SRT 886/15",
+     "Res. SIyC 236/2024",
+     "Decreto 351/79",
+     "Ley 19.587"
+    ],
+    "correcta": "a",
+    "explicacion": "La Res. SRT 886/15 aprueba el Protocolo de Ergonomía y sus planillas."
+   },
+   {
+    "n": 3,
+    "pregunta": "La Res. SIyC 236/2024 y la Res. SRT 42/2018 actúan sobre la bolsa de cemento. ¿Cuál es la diferencia?",
+    "opciones": [
+     "La primera limita el peso de lo que se fabrica; la segunda exige medios mecánicos en obra para bolsas de más de 25 kg",
+     "Ambas regulan solo el uso de arneses",
+     "Son la misma norma con distinto nombre",
+     "La primera regula el transporte; la segunda, el almacenamiento"
+    ],
+    "correcta": "a",
+    "explicacion": "Una actúa sobre la carga en su origen (comercial) y la otra sobre cómo se manipula en obra (laboral)."
+   },
+   {
+    "n": 4,
+    "pregunta": "Un límite de 25 kg para una bolsa debe interpretarse como…",
+    "opciones": [
+     "Un peso válido solo para mujeres",
+     "Un peso siempre seguro",
+     "Un valor sin relación con el riesgo",
+     "Un techo: con mala postura o alta frecuencia, pesos menores pueden ser riesgosos"
+    ],
+    "correcta": "d",
+    "explicacion": "El límite es un máximo; las condiciones de la tarea pueden hacer riesgoso un peso menor."
+   },
+   {
+    "n": 5,
+    "pregunta": "¿Qué método corresponde para decidir si se puede levantar y descender una carga?",
+    "opciones": [
+     "ROSA",
+     "Ecuación de NIOSH",
+     "WBGT",
+     "OWAS"
+    ],
+    "correcta": "b",
+    "explicacion": "NIOSH evalúa levantamiento y descenso. OWAS mide tiempo en posturas; WBGT, calor; ROSA, oficinas."
+   },
+   {
+    "n": 6,
+    "pregunta": "En este curso, ¿cómo se usan los términos “peligro” y “factor de riesgo”?",
+    "opciones": [
+     "“Peligro” es el resultado de la evaluación",
+     "Como opuestos",
+     "“Peligro” solo para accidentes y “factor de riesgo” solo para enfermedades",
+     "Como sinónimos: ambos nombran la fuente con potencial de causar daño"
+    ],
+    "correcta": "d",
+    "explicacion": "Siguiendo la definición de OSHA, peligro y factor de riesgo nombran la fuente con potencial de causar daño."
+   },
+   {
+    "n": 7,
+    "pregunta": "¿Cuál de las siguientes afirmaciones es correcta?",
+    "opciones": [
+     "Peligro y riesgo son exactamente lo mismo",
+     "Solo se identifican los riesgos con puntaje alto",
+     "El peligro se identifica y el riesgo se evalúa",
+     "El peligro se evalúa y el riesgo se identifica"
+    ],
+    "correcta": "c",
+    "explicacion": "El peligro (fuente con potencial de daño) se identifica; el riesgo (probabilidad y gravedad del daño en condiciones concretas) se evalúa."
+   },
+   {
+    "n": 8,
+    "pregunta": "En la jerarquía de control, ¿qué medida va primero?",
+    "opciones": [
+     "Entregar equipos de protección",
+     "Capacitar al trabajador",
+     "Eliminar o reducir el riesgo en el origen",
+     "Establecer pausas"
+    ],
+    "correcta": "c",
+    "explicacion": "La prioridad es actuar sobre el origen; capacitar es la última barrera."
+   },
+   {
+    "n": 9,
+    "pregunta": "¿Por qué la frecuencia y la duración son tan importantes en los TME?",
+    "opciones": [
+     "Porque los TME aparecen siempre tras un único esfuerzo",
+     "Porque la postura no influye",
+     "Porque solo importa la edad del trabajador",
+     "Porque los TME aparecen de forma gradual y acumulativa por exposición repetida o mantenida"
+    ],
+    "correcta": "d",
+    "explicacion": "Los TME se acumulan: repetición y duración multiplican el efecto de la postura y la fuerza."
+   },
+   {
+    "n": 10,
+    "pregunta": "¿Cuándo debe repetirse una evaluación ergonómica?",
+    "opciones": [
+     "Solo cuando la ART lo reclama por escrito",
+     "Nunca, si el resultado fue bajo",
+     "Cuando cambian el puesto o la tarea, aparecen lesiones o se cumple el plazo, y tras aplicar medidas",
+     "Solo cada diez años"
+    ],
+    "correcta": "c",
+    "explicacion": "La evaluación es un proceso: se repite ante cambios, lesiones, medidas aplicadas o plazo cumplido."
+   }
+  ]
+ },
+ {
+  "semana": 2,
+  "titulo": "Fotogrametría con Kinovea y medición angular anatómica",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "Para medir la flexión del brazo en verdadera magnitud, ¿desde dónde debe filmarse?",
+    "opciones": [
+     "Desde el costado, perpendicular al plano sagital",
+     "Desde atrás en diagonal",
+     "Desde arriba",
+     "Desde cualquier lugar si se usa zoom"
+    ],
+    "correcta": "a",
+    "explicacion": "La flexión ocurre en el plano sagital; la cámara debe ser perpendicular a ese plano."
+   },
+   {
+    "n": 2,
+    "pregunta": "Si el plano del movimiento está girado 45° respecto de la cámara, un ángulo real de 60° se lee aproximadamente como…",
+    "opciones": [
+     "60°",
+     "75°",
+     "30°",
+     "51°"
+    ],
+    "correcta": "d",
+    "explicacion": "tan θ′ = tan 60° × cos 45° ≈ 1,22, lo que da θ′ ≈ 51°."
+   },
+   {
+    "n": 3,
+    "pregunta": "¿Respecto de qué se mide el ángulo del antebrazo?",
+    "opciones": [
+     "Del eje de la muñeca",
+     "De la vertical",
+     "De la prolongación del eje del brazo",
+     "Del eje del tronco"
+    ],
+    "correcta": "c",
+    "explicacion": "El antebrazo se mide desde la prolongación del eje del brazo; 0° es el antebrazo alineado con el brazo."
+   },
+   {
+    "n": 4,
+    "pregunta": "Un codo tiene un ángulo incluido de 110° entre brazo y antebrazo. ¿Cuál es la flexión?",
+    "opciones": [
+     "90°",
+     "110°",
+     "70°",
+     "20°"
+    ],
+    "correcta": "c",
+    "explicacion": "Flexión = 180° − 110° = 70°."
+   },
+   {
+    "n": 5,
+    "pregunta": "Con 70° de flexión del codo, ¿qué puntaje de antebrazo corresponde en RULA?",
+    "opciones": [
+     "0 puntos",
+     "3 puntos",
+     "1 punto (60°–100°)",
+     "2 puntos"
+    ],
+    "correcta": "c",
+    "explicacion": "El rango de 60° a 100° recibe 1 punto."
+   },
+   {
+    "n": 6,
+    "pregunta": "¿Respecto de qué se mide la flexión de la pierna (rodilla) en REBA?",
+    "opciones": [
+     "De la prolongación del eje del muslo",
+     "Del suelo",
+     "De la vertical",
+     "Del tronco"
+    ],
+    "correcta": "a",
+    "explicacion": "Se mide entre el eje de la pierna y la prolongación del eje del muslo; 0° es la pierna extendida."
+   },
+   {
+    "n": 7,
+    "pregunta": "¿Respecto de qué se mide el ángulo del brazo en RULA y REBA?",
+    "opciones": [
+     "De la vertical absoluta",
+     "Del eje del antebrazo",
+     "De la horizontal",
+     "Del eje del tronco"
+    ],
+    "correcta": "d",
+    "explicacion": "El brazo se mide respecto del eje del tronco, aun si el tronco está inclinado."
+   },
+   {
+    "n": 8,
+    "pregunta": "¿Cuál es la mejor forma de proceder si la perspectiva del video no permite medir un ángulo en verdadera magnitud?",
+    "opciones": [
+     "Usar el valor de otro trabajador",
+     "Medirlo igual y no mencionarlo",
+     "Estimarlo a ojo",
+     "Volver a filmar o medir directamente con goniómetro"
+    ],
+    "correcta": "d",
+    "explicacion": "Un ángulo dudoso no se fuerza: se vuelve a filmar o se mide en la persona."
+   },
+   {
+    "n": 9,
+    "pregunta": "RULA y REBA son métodos observacionales. ¿Qué aporta medir los ángulos sobre la persona o sobre fotografías?",
+    "opciones": [
+     "Datos más precisos, sobre todo cerca de los límites de rango, y respaldo para el informe",
+     "Nada: los métodos lo prohíben",
+     "Reemplaza la identificación del peligro",
+     "Un puntaje final automáticamente más bajo"
+    ],
+    "correcta": "a",
+    "explicacion": "Los métodos se pueden aplicar observando, pero medir da precisión cerca de los límites y fortalece el informe."
+   },
+   {
+    "n": 10,
+    "pregunta": "La imagen de un trabajador filmado en su puesto es…",
+    "opciones": [
+     "Material de propiedad de la cámara",
+     "Un dato sin restricciones",
+     "Un dato público",
+     "Un dato personal: requiere consentimiento y anonimización en el informe"
+    ],
+    "correcta": "d",
+    "explicacion": "Es un dato personal (Ley 25.326): requiere consentimiento y protección."
+   }
+  ]
+ },
+ {
+  "semana": 3,
+  "titulo": "Biomecánica laboral y sistema de palancas vertebrales",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "Al levantar con el tronco inclinado, la columna actúa como…",
+    "opciones": [
+     "Palanca de primer género con brazo de los músculos erectores muy corto",
+     "Una polea fija",
+     "Un plano inclinado",
+     "Una palanca con ventaja mecánica favorable"
+    ],
+    "correcta": "a",
+    "explicacion": "El apoyo está en el disco; el brazo de los erectores (≈5 cm) es mucho menor que el de la carga."
+   },
+   {
+    "n": 2,
+    "pregunta": "¿Qué expresa el momento?",
+    "opciones": [
+     "Fuerza dividida por distancia",
+     "Distancia × tiempo",
+     "Peso dividido por masa",
+     "Fuerza × brazo de palanca"
+    ],
+    "correcta": "d",
+    "explicacion": "Momento = fuerza × brazo de palanca."
+   },
+   {
+    "n": 3,
+    "pregunta": "Si el brazo de los erectores es de 0,05 m y el momento total es de 100 N·m, ¿qué fuerza muscular se necesita?",
+    "opciones": [
+     "500 N",
+     "1.000 N",
+     "2.000 N",
+     "5.000 N"
+    ],
+    "correcta": "c",
+    "explicacion": "F = M / brazo = 100 / 0,05 = 2.000 N."
+   },
+   {
+    "n": 4,
+    "pregunta": "¿Qué medida reduce más la compresión sobre L5–S1 con la misma carga?",
+    "opciones": [
+     "Usar la fuerza de los brazos",
+     "Levantar más rápido",
+     "Acercar la carga al cuerpo",
+     "Inclinar más el tronco"
+    ],
+    "correcta": "c",
+    "explicacion": "Disminuye el brazo de palanca de la carga y, con él, el momento."
+   },
+   {
+    "n": 5,
+    "pregunta": "Según el modelo didáctico, 5 kg sostenidos a 40 cm con el tronco inclinado producen una compresión de…",
+    "opciones": [
+     "Menos de 100 N",
+     "Más de 2.000 N, es decir más de 40 veces el peso",
+     "Alrededor de 500 N",
+     "Alrededor de 49 N"
+    ],
+    "correcta": "b",
+    "explicacion": "El modelo da alrededor de 2.000 N (≈ 40 veces los 49 N de la carga)."
+   },
+   {
+    "n": 6,
+    "pregunta": "El límite de compresión de referencia de NIOSH es…",
+    "opciones": [
+     "34 N",
+     "34.000 N",
+     "3.400 N",
+     "340 N"
+    ],
+    "correcta": "c",
+    "explicacion": "NIOSH usa 3.400 N (3,4 kN) como límite de compresión."
+   },
+   {
+    "n": 7,
+    "pregunta": "¿Qué combinación es la más agresiva para el disco?",
+    "opciones": [
+     "Postura erguida estática",
+     "Elevar un brazo",
+     "Caminar",
+     "Flexión con torsión y repetición"
+    ],
+    "correcta": "d",
+    "explicacion": "La torsión agrega cizallamiento sobre el anillo fibroso, y la repetición reduce la tolerancia."
+   },
+   {
+    "n": 8,
+    "pregunta": "El dolor que irradia a la pierna por compresión de una raíz nerviosa se denomina…",
+    "opciones": [
+     "Epicondilitis",
+     "Tendinitis",
+     "Radiculopatía (ciática)",
+     "Cervicalgia"
+    ],
+    "correcta": "c",
+    "explicacion": "Es la radiculopatía, conocida como ciática."
+   },
+   {
+    "n": 9,
+    "pregunta": "En NIOSH, el factor de distancia horizontal HM vale…",
+    "opciones": [
+     "25 × H",
+     "25/H",
+     "H − 25",
+     "H/25"
+    ],
+    "correcta": "b",
+    "explicacion": "HM = 25/H, con H en centímetros (mínimo 25 cm, máximo 63 cm)."
+   },
+   {
+    "n": 10,
+    "pregunta": "Un índice de levantamiento bajo en un levantamiento poco frecuente…",
+    "opciones": [
+     "No autoriza a descuidar la postura: un solo levantamiento mal hecho puede lesionar un disco debilitado",
+     "Se considera siempre aceptable",
+     "Permite levantar con cualquier postura",
+     "Anula el riesgo"
+    ],
+    "correcta": "a",
+    "explicacion": "El riesgo depende de la postura y del estado del tejido, no solo del índice."
+   }
+  ]
+ },
+ {
+  "semana": 4,
+  "titulo": "Carga postural: método RULA y muestreo OWAS",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "RULA permite evaluar principalmente…",
+    "opciones": [
+     "La carga postural del miembro superior, con cuello, tronco y piernas",
+     "El peso máximo de una carga",
+     "El tiempo en cada postura durante la jornada",
+     "El estrés por calor"
+    ],
+    "correcta": "a",
+    "explicacion": "RULA se enfoca en miembro superior, cuello, tronco y piernas."
+   },
+   {
+    "n": 2,
+    "pregunta": "En RULA, ¿respecto de qué se mide el ángulo del brazo?",
+    "opciones": [
+     "Del suelo",
+     "De la vertical",
+     "De la mano",
+     "Del eje del tronco"
+    ],
+    "correcta": "d",
+    "explicacion": "El brazo se mide respecto del eje del tronco."
+   },
+   {
+    "n": 3,
+    "pregunta": "Un antebrazo con flexión del codo de 110° recibe…",
+    "opciones": [
+     "1 punto",
+     "0 puntos",
+     "3 puntos",
+     "2 puntos"
+    ],
+    "correcta": "d",
+    "explicacion": "Fuera del rango de 60° a 100° recibe 2 puntos."
+   },
+   {
+    "n": 4,
+    "pregunta": "Una muñeca con flexión de 20° y desviación cubital recibe…",
+    "opciones": [
+     "3 puntos",
+     "1 punto",
+     "4 puntos",
+     "2 puntos"
+    ],
+    "correcta": "c",
+    "explicacion": "20° de flexión = 3; desviación = +1, total 4."
+   },
+   {
+    "n": 5,
+    "pregunta": "¿Qué puntaje A resulta con brazo 3, antebrazo 2, muñeca 4 y giro 1?",
+    "opciones": [
+     "4",
+     "5",
+     "6",
+     "3"
+    ],
+    "correcta": "b",
+    "explicacion": "Tabla A: brazo 3, antebrazo 2, muñeca 4, giro 1 = 5."
+   },
+   {
+    "n": 6,
+    "pregunta": "Con puntaje C = 6 y puntaje D = 4, el puntaje final es…",
+    "opciones": [
+     "7",
+     "6",
+     "4",
+     "5"
+    ],
+    "correcta": "b",
+    "explicacion": "Tabla C fila 6, columna 4 = 6, nivel 3."
+   },
+   {
+    "n": 7,
+    "pregunta": "Un puntaje final RULA de 6 corresponde a…",
+    "opciones": [
+     "Nivel 1: aceptable",
+     "Nivel 4: cambios urgentes",
+     "Nivel 2: puede requerir cambios",
+     "Nivel 3: rediseño de la tarea"
+    ],
+    "correcta": "d",
+    "explicacion": "Puntajes 5 y 6 corresponden al nivel 3."
+   },
+   {
+    "n": 8,
+    "pregunta": "¿Qué cuatro componentes forman el código de una postura en OWAS?",
+    "opciones": [
+     "Tiempo, peso, ángulo y distancia",
+     "Cuello, hombro, codo y muñeca",
+     "Fuerza, repetición, postura y tiempo",
+     "Espalda, brazos, piernas y carga"
+    ],
+    "correcta": "d",
+    "explicacion": "El código OWAS es: espalda – brazos – piernas – carga."
+   },
+   {
+    "n": 9,
+    "pregunta": "En OWAS, ¿cómo se define el código 3 de espalda?",
+    "opciones": [
+     "Torcida o inclinada hacia un costado",
+     "Inclinada y torcida",
+     "Inclinada hacia adelante",
+     "Recta"
+    ],
+    "correcta": "a",
+    "explicacion": "OWAS no usa ángulos para la espalda: el 3 es torcida o inclinada de lado."
+   },
+   {
+    "n": 10,
+    "pregunta": "En OWAS, 40 observaciones de la postura X sobre 200 totales equivalen a una frecuencia relativa de…",
+    "opciones": [
+     "20 %",
+     "10 %",
+     "80 %",
+     "40 %"
+    ],
+    "correcta": "a",
+    "explicacion": "40 ÷ 200 × 100 = 20 %."
+   }
+  ]
+ },
+ {
+  "semana": 5,
+  "titulo": "Carga postural de cuerpo completo: método REBA",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "¿Qué segmentos forman el Grupo A de REBA?",
+    "opciones": [
+     "Brazo, antebrazo y muñeca",
+     "Cuello, tronco y brazo",
+     "Tronco, cuello y piernas",
+     "Piernas y antebrazo"
+    ],
+    "correcta": "c",
+    "explicacion": "En REBA el Grupo A es tronco, cuello y piernas."
+   },
+   {
+    "n": 2,
+    "pregunta": "¿Cómo se mide la flexión de la pierna en REBA?",
+    "opciones": [
+     "Respecto del suelo",
+     "Respecto de la vertical",
+     "Respecto de la prolongación del eje del muslo",
+     "Respecto del tronco"
+    ],
+    "correcta": "c",
+    "explicacion": "Entre el eje de la pierna y la prolongación del muslo; 0° es la pierna extendida."
+   },
+   {
+    "n": 3,
+    "pregunta": "Una persona flexiona las rodillas 40° (por prolongación del muslo) con apoyo bilateral. ¿Cuánto vale piernas?",
+    "opciones": [
+     "3",
+     "2",
+     "1",
+     "4"
+    ],
+    "correcta": "b",
+    "explicacion": "Base 1 por apoyo bilateral, +1 por flexión de 30° a 60°: 2."
+   },
+   {
+    "n": 4,
+    "pregunta": "En REBA, un brazo apoyado…",
+    "opciones": [
+     "Resta 1 punto",
+     "Duplica el puntaje",
+     "Suma 1 punto",
+     "No modifica el puntaje"
+    ],
+    "correcta": "a",
+    "explicacion": "El apoyo del brazo resta 1."
+   },
+   {
+    "n": 5,
+    "pregunta": "Un antebrazo con 45° de flexión del codo recibe…",
+    "opciones": [
+     "3 puntos",
+     "0 puntos",
+     "2 puntos",
+     "1 punto"
+    ],
+    "correcta": "c",
+    "explicacion": "Fuera de 60° a 100°, 2 puntos."
+   },
+   {
+    "n": 6,
+    "pregunta": "Una carga de 12 kg suma al puntaje A…",
+    "opciones": [
+     "3",
+     "0",
+     "1",
+     "2"
+    ],
+    "correcta": "d",
+    "explicacion": "Más de 10 kg suma 2."
+   },
+   {
+    "n": 7,
+    "pregunta": "¿A qué se suma la actividad muscular en REBA?",
+    "opciones": [
+     "Al puntaje B",
+     "A A y B por separado",
+     "Al puntaje A",
+     "Al puntaje C, después de la Tabla C"
+    ],
+    "correcta": "d",
+    "explicacion": "Se suma una vez al puntaje C para dar el puntaje final."
+   },
+   {
+    "n": 8,
+    "pregunta": "Con A′ = 8 y B′ = 4, la Tabla C da…",
+    "opciones": [
+     "9",
+     "8",
+     "11",
+     "10"
+    ],
+    "correcta": "a",
+    "explicacion": "Fila 8, columna 4 de la Tabla C: 9."
+   },
+   {
+    "n": 9,
+    "pregunta": "Un puntaje final REBA de 10 corresponde a…",
+    "opciones": [
+     "Nivel 3, alto: acción pronto",
+     "Nivel 2, medio",
+     "Nivel 1, bajo",
+     "Nivel 4, muy alto: de inmediato"
+    ],
+    "correcta": "a",
+    "explicacion": "8 a 10 es nivel 3, riesgo alto."
+   },
+   {
+    "n": 10,
+    "pregunta": "¿Qué agarre suma +3 al puntaje B?",
+    "opciones": [
+     "Regular",
+     "Bueno",
+     "Inaceptable",
+     "Malo"
+    ],
+    "correcta": "c",
+    "explicacion": "El agarre inaceptable suma 3."
+   }
+  ]
+ },
+ {
+  "semana": 6,
+  "titulo": "Levantamiento manual de cargas: ecuación NIOSH y Res. 295/03",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "¿Qué valor tiene la constante de carga LC en la ecuación NIOSH revisada?",
+    "opciones": [
+     "23 kg",
+     "30 kg",
+     "15 kg",
+     "25 kg"
+    ],
+    "correcta": "a",
+    "explicacion": "LC = 23 kg, el peso ideal en condiciones óptimas."
+   },
+   {
+    "n": 2,
+    "pregunta": "El índice de levantamiento se calcula como…",
+    "opciones": [
+     "Peso real ÷ RWL",
+     "Peso real − RWL",
+     "RWL ÷ peso real",
+     "RWL × peso real"
+    ],
+    "correcta": "a",
+    "explicacion": "LI = peso real ÷ RWL."
+   },
+   {
+    "n": 3,
+    "pregunta": "Si H = 50 cm, el factor HM vale…",
+    "opciones": [
+     "0,50",
+     "0,40",
+     "1,00",
+     "0,63"
+    ],
+    "correcta": "a",
+    "explicacion": "HM = 25 / 50 = 0,50."
+   },
+   {
+    "n": 4,
+    "pregunta": "El factor VM vale 1 cuando la altura de las manos es…",
+    "opciones": [
+     "0 cm",
+     "150 cm",
+     "75 cm",
+     "50 cm"
+    ],
+    "correcta": "c",
+    "explicacion": "VM = 1 − 0,003 × |V − 75| es máximo en V = 75 cm."
+   },
+   {
+    "n": 5,
+    "pregunta": "¿Qué pasa si H supera 63 cm?",
+    "opciones": [
+     "Se suma 1 al LI",
+     "HM = 1",
+     "Se usa HM = 0,63",
+     "La operación queda fuera del ámbito de aplicación"
+    ],
+    "correcta": "d",
+    "explicacion": "Más de 63 cm es fuera de aplicación e inaceptable sin rediseño."
+   },
+   {
+    "n": 6,
+    "pregunta": "Un levantamiento con giro del tronco de 60° tiene un AM de…",
+    "opciones": [
+     "0,62",
+     "0,90",
+     "0,81",
+     "1,00"
+    ],
+    "correcta": "c",
+    "explicacion": "AM = 1 − 0,0032 × 60 ≈ 0,81."
+   },
+   {
+    "n": 7,
+    "pregunta": "Si RWL = 10 kg y la carga pesa 15 kg, el LI es…",
+    "opciones": [
+     "1,5",
+     "5,0",
+     "1,0",
+     "0,67"
+    ],
+    "correcta": "a",
+    "explicacion": "15 ÷ 10 = 1,5."
+   },
+   {
+    "n": 8,
+    "pregunta": "Un LI de 3 o más se asocia con…",
+    "opciones": [
+     "Riesgo elevado para buena parte de la población",
+     "Riesgo aceptable",
+     "Un levantamiento ideal",
+     "Riesgo nulo"
+    ],
+    "correcta": "a",
+    "explicacion": "LI ≥ 3 indica riesgo elevado."
+   },
+   {
+    "n": 9,
+    "pregunta": "¿Cuál de las siguientes medidas reduce más claramente el LI?",
+    "opciones": [
+     "Usar guantes finos",
+     "Agregar una carga más liviana",
+     "Levantar más rápido",
+     "Acercar la carga al cuerpo (reducir H)"
+    ],
+    "correcta": "d",
+    "explicacion": "Reduce el brazo de palanca y aumenta HM."
+   },
+   {
+    "n": 10,
+    "pregunta": "¿En qué situación NO se aplica NIOSH?",
+    "opciones": [
+     "Levantamiento de una caja con asas",
+     "Levantamiento con una sola mano, sentado o arrodillado",
+     "Levantamiento con giro leve",
+     "Levantamiento con dos manos de pie"
+    ],
+    "correcta": "b",
+    "explicacion": "NIOSH excluye levantamientos con una mano, sentado o arrodillado y espacios muy reducidos."
+   }
+  ]
+ },
+ {
+  "semana": 7,
+  "titulo": "Empuje, tracción y transporte: Snook y Ciriello (Res. SRT 3345/15)",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "¿Qué método corresponde para evaluar el empuje de un carro?",
+    "opciones": [
+     "Tablas de Snook y Ciriello (Res. 3345/15)",
+     "ROSA",
+     "WBGT",
+     "NIOSH"
+    ],
+    "correcta": "a",
+    "explicacion": "Empuje, tracción y transporte se evalúan con las tablas de Snook y Ciriello."
+   },
+   {
+    "n": 2,
+    "pregunta": "¿Con qué instrumento se mide la fuerza real aplicada?",
+    "opciones": [
+     "Con un dinamómetro de empuje y tracción",
+     "Con un decibelímetro",
+     "Con un goniómetro",
+     "Con un termómetro de globo"
+    ],
+    "correcta": "a",
+    "explicacion": "Se mide con dinamómetro, en el arranque y en el desplazamiento."
+   },
+   {
+    "n": 3,
+    "pregunta": "La fuerza inicial, comparada con la sostenida, es…",
+    "opciones": [
+     "Impredecible",
+     "Siempre menor",
+     "Igual",
+     "Siempre mayor"
+    ],
+    "correcta": "d",
+    "explicacion": "Poner en movimiento la carga exige más fuerza que mantenerla."
+   },
+   {
+    "n": 4,
+    "pregunta": "Una fuerza de 22 kgf equivale aproximadamente a…",
+    "opciones": [
+     "2.160 N",
+     "22 N",
+     "216 N",
+     "90 N"
+    ],
+    "correcta": "c",
+    "explicacion": "22 × 9,8 ≈ 216 N."
+   },
+   {
+    "n": 5,
+    "pregunta": "Para población exclusivamente femenina o mixta, la resolución indica usar…",
+    "opciones": [
+     "Los límites de los hombres",
+     "Los límites de las mujeres",
+     "El promedio",
+     "Los límites de NIOSH"
+    ],
+    "correcta": "b",
+    "explicacion": "En población femenina o mixta se aplican los límites de las mujeres."
+   },
+   {
+    "n": 6,
+    "pregunta": "¿Cuál es el máximo de masa total transportada manualmente por día?",
+    "opciones": [
+     "15.000 kg",
+     "10.000 kg",
+     "20.000 kg",
+     "5.000 kg"
+    ],
+    "correcta": "b",
+    "explicacion": "La nota de la resolución fija 10.000 kg por día."
+   },
+   {
+    "n": 7,
+    "pregunta": "Se transportan cargas de 25 kg a 10 m, 2 veces por minuto. La masa por minuto es…",
+    "opciones": [
+     "75 kg",
+     "50 kg",
+     "25 kg",
+     "30 kg"
+    ],
+    "correcta": "b",
+    "explicacion": "25 × 2 = 50 kg/min, mayor que el límite de 30 kg/min para 10 m."
+   },
+   {
+    "n": 8,
+    "pregunta": "Para una distancia de 10 m con frecuencia 2, el límite de la tabla es…",
+    "opciones": [
+     "30 kg/min",
+     "120 kg/min",
+     "60 kg/min",
+     "15 kg/min"
+    ],
+    "correcta": "a",
+    "explicacion": "La tabla indica 30 kg/min, 1.500 kg/h y 10.000 kg por turno."
+   },
+   {
+    "n": 9,
+    "pregunta": "Con las tablas de 2 m de empuje inicial: un hombre empuja 1 vez por minuto con agarre a 95 cm. ¿Cuál es la fuerza inicial máxima aceptable?",
+    "opciones": [
+     "210 N",
+     "240 N",
+     "340 N",
+     "260 N"
+    ],
+    "correcta": "d",
+    "explicacion": "En la fila del agarre a 95 cm y la columna de 1 por minuto (subcolumna m) la tabla indica 260 N."
+   },
+   {
+    "n": 10,
+    "pregunta": "Las alturas de agarre bajas…",
+    "opciones": [
+     "Son obligatorias en la resolución",
+     "Se recomiendan",
+     "Se desaconsejan, porque obligan a inclinar el tronco",
+     "No influyen"
+    ],
+    "correcta": "c",
+    "explicacion": "Obligan a inclinar el tronco, por lo que se desaconsejan."
+   }
+  ]
+ },
+ {
+  "semana": 8,
+  "titulo": "Movimientos repetitivos: OCRA, JSI y NAM",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "Una acción técnica en OCRA es…",
+    "opciones": [
+     "Un descanso",
+     "Cualquier movimiento del cuerpo",
+     "Un movimiento elemental con un fin (tomar, posicionar, apretar, cortar)",
+     "Un movimiento del tronco"
+    ],
+    "correcta": "c",
+    "explicacion": "Es el movimiento elemental con un fin concreto del miembro superior."
+   },
+   {
+    "n": 2,
+    "pregunta": "El índice OCRA se calcula como…",
+    "opciones": [
+     "Acciones realizadas ÷ acciones de referencia",
+     "Acciones realizadas × 30",
+     "Tiempo de ciclo ÷ 8",
+     "Acciones de referencia ÷ acciones realizadas"
+    ],
+    "correcta": "a",
+    "explicacion": "Índice OCRA = acciones realizadas ÷ acciones de referencia."
+   },
+   {
+    "n": 3,
+    "pregunta": "Un índice OCRA igual o inferior a 2,2 se interpreta como…",
+    "opciones": [
+     "Riesgo leve",
+     "Riesgo alto",
+     "Riesgo medio",
+     "Aceptable"
+    ],
+    "correcta": "d",
+    "explicacion": "Hasta 2,2 se considera aceptable."
+   },
+   {
+    "n": 4,
+    "pregunta": "En la lista de verificación original, los puntajes de los cinco factores…",
+    "opciones": [
+     "Se restan",
+     "Se suman y luego se multiplican por el multiplicador de duración",
+     "Se promedian",
+     "Se multiplican entre sí"
+    ],
+    "correcta": "b",
+    "explicacion": "Se suman y el total se multiplica por el multiplicador de duración."
+   },
+   {
+    "n": 5,
+    "pregunta": "Un puesto de 8 horas con puntajes 4 + 3 + 4 + 6 + 2 da…",
+    "opciones": [
+     "12, riesgo leve",
+     "19, riesgo medio",
+     "15, riesgo medio",
+     "19, riesgo alto"
+    ],
+    "correcta": "b",
+    "explicacion": "Suma 19 × 1,0 = 19, en la franja 14,1–22,5 (riesgo medio)."
+   },
+   {
+    "n": 6,
+    "pregunta": "En el JSI, ¿qué se multiplica?",
+    "opciones": [
+     "Los minutos de pausa",
+     "Las calificaciones de 1 a 5",
+     "Solo la intensidad y la frecuencia",
+     "Los multiplicadores asociados a cada calificación"
+    ],
+    "correcta": "d",
+    "explicacion": "El JSI usa los multiplicadores de cada calificación."
+   },
+   {
+    "n": 7,
+    "pregunta": "Con IE 3, DE 1,5, EPM 1,5 y los demás factores en 1,0, el JSI es…",
+    "opciones": [
+     "2,25",
+     "13,5",
+     "4,5",
+     "6,75"
+    ],
+    "correcta": "d",
+    "explicacion": "3 × 1,5 × 1,5 = 6,75: probablemente peligroso."
+   },
+   {
+    "n": 8,
+    "pregunta": "Un JSI mayor de 7 se interpreta como…",
+    "opciones": [
+     "Seguro",
+     "Probablemente peligroso",
+     "Peligroso",
+     "Incierto"
+    ],
+    "correcta": "c",
+    "explicacion": "Más de 7 se considera peligroso."
+   },
+   {
+    "n": 9,
+    "pregunta": "En el método NAM/HAL, ¿qué se compara con el valor de acción y el valor límite?",
+    "opciones": [
+     "El peso de la carga",
+     "La temperatura",
+     "El número de pausas",
+     "El punto formado por NAM y fuerza pico"
+    ],
+    "correcta": "d",
+    "explicacion": "Se combina el NAM con la fuerza pico y se compara con las curvas del valor de acción y límite."
+   },
+   {
+    "n": 10,
+    "pregunta": "¿Cuál de estas medidas mejora más la recuperación?",
+    "opciones": [
+     "Acelerar el ritmo",
+     "Concentrar las pausas al final del turno",
+     "Reducir el número de pausas",
+     "Pausas cortas distribuidas y rotación de tareas"
+    ],
+    "correcta": "d",
+    "explicacion": "Las pausas bien distribuidas y la rotación mejoran la recuperación."
+   }
+  ]
+ },
+ {
+  "semana": 9,
+  "titulo": "Ambiente térmico: estrés por calor (Res. 295/03) y confort térmico (Fanger / ISO 7730)",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "El estrés por calor se diferencia del confort térmico porque el primero…",
+    "opciones": [
+     "Solo aplica a oficinas",
+     "No tiene límites",
+     "Se refiere a la comodidad",
+     "Se refiere a la posibilidad de daño a la salud"
+    ],
+    "correcta": "d",
+    "explicacion": "El estrés por calor es un tema de salud y seguridad; el confort, de bienestar."
+   },
+   {
+    "n": 2,
+    "pregunta": "En Argentina, el índice WBGT se conoce como…",
+    "opciones": [
+     "NAM",
+     "TGBH",
+     "PPD",
+     "PMV"
+    ],
+    "correcta": "b",
+    "explicacion": "TGBH: temperatura de globo y bulbo húmedo."
+   },
+   {
+    "n": 3,
+    "pregunta": "¿Qué sensores se usan para medir el WBGT?",
+    "opciones": [
+     "Dinamómetro y goniómetro",
+     "Anemómetro y barómetro",
+     "Higrómetro y termómetro de máxima",
+     "Bulbo húmedo natural, globo y bulbo seco"
+    ],
+    "correcta": "d",
+    "explicacion": "Tbh natural, Tg y Ta (esta última si hay carga solar)."
+   },
+   {
+    "n": 4,
+    "pregunta": "Con Tbh = 24 °C y Tg = 38 °C, en interior, el WBGT es…",
+    "opciones": [
+     "30,0 °C",
+     "26,5 °C",
+     "31,4 °C",
+     "28,2 °C"
+    ],
+    "correcta": "d",
+    "explicacion": "0,7 × 24 + 0,3 × 38 = 28,2 °C."
+   },
+   {
+    "n": 5,
+    "pregunta": "El límite de TGBH para trabajo moderado continuo (aclimatados, Res. 295/03) es…",
+    "opciones": [
+     "26,7 °C",
+     "28,0 °C",
+     "30,0 °C",
+     "25,0 °C"
+    ],
+    "correcta": "a",
+    "explicacion": "26,7 °C para trabajo moderado continuo."
+   },
+   {
+    "n": 6,
+    "pregunta": "Con WBGT = 28,2 °C y trabajo moderado, ¿qué régimen cumple el límite?",
+    "opciones": [
+     "Ninguno",
+     "75 % trabajo y 25 % descanso",
+     "50 % trabajo y 50 % descanso",
+     "Trabajo continuo"
+    ],
+    "correcta": "c",
+    "explicacion": "Límite de 29,4 °C para 50/50 → cumple. Para 75/25 es 28,0 °C: no cumple."
+   },
+   {
+    "n": 7,
+    "pregunta": "¿Qué medida va primero ante un exceso de calor?",
+    "opciones": [
+     "Aumentar el ritmo",
+     "Entregar agua",
+     "Capacitar",
+     "Controlar el calor en origen"
+    ],
+    "correcta": "d",
+    "explicacion": "El orden de prioridad empieza por el origen del riesgo."
+   },
+   {
+    "n": 8,
+    "pregunta": "La ceguera institucional es…",
+    "opciones": [
+     "Un método de medición",
+     "Una enfermedad ocular",
+     "El fenómeno por el cual la organización deja de percibir un riesgo que siempre estuvo ahí",
+     "Una norma de iluminación"
+    ],
+    "correcta": "c",
+    "explicacion": "La costumbre sustituye a la medición; se rompe con datos."
+   },
+   {
+    "n": 9,
+    "pregunta": "En el método de Fanger, un PMV de +2 significa que el ambiente se siente…",
+    "opciones": [
+     "Neutro",
+     "Frío",
+     "Cálido",
+     "Fresco"
+    ],
+    "correcta": "c",
+    "explicacion": "+2 es cálido en la escala de −3 a +3."
+   },
+   {
+    "n": 10,
+    "pregunta": "Aun con PMV = 0, el porcentaje mínimo de insatisfechos (PPD) es…",
+    "opciones": [
+     "20 %",
+     "50 %",
+     "0 %",
+     "5 %"
+    ],
+    "correcta": "d",
+    "explicacion": "Siempre hay al menos 5 % de insatisfechos."
+   }
+  ]
+ },
+ {
+  "semana": 10,
+  "titulo": "Oficinas (método ROSA), Protocolo SRT 886/15 e informe final",
+  "aprobacion_pct": 80,
+  "intentos_max": 2,
+  "preguntas": [
+   {
+    "n": 1,
+    "pregunta": "¿Qué puntaje final ROSA marca el nivel de acción?",
+    "opciones": [
+     "10",
+     "3 o más",
+     "7 o más",
+     "5 o más"
+    ],
+    "correcta": "d",
+    "explicacion": "A partir de 5 se requieren cambios inmediatos."
+   },
+   {
+    "n": 2,
+    "pregunta": "La puntuación final ROSA es…",
+    "opciones": [
+     "La suma de silla y periféricos",
+     "El promedio de todos los elementos",
+     "El mayor entre silla (con tiempo) y pantalla y periféricos",
+     "El menor de los dos"
+    ],
+    "correcta": "c",
+    "explicacion": "La Tabla E equivale al máximo entre ambos valores."
+   },
+   {
+    "n": 3,
+    "pregunta": "Si la silla no tiene reposabrazos, en ROSA se puntúa…",
+    "opciones": [
+     "2",
+     "3",
+     "0",
+     "1"
+    ],
+    "correcta": "a",
+    "explicacion": "Se equipara a “codos sin apoyar”: 2."
+   },
+   {
+    "n": 4,
+    "pregunta": "Un uso continuo de más de una hora o más de 4 horas diarias…",
+    "opciones": [
+     "No modifica",
+     "Suma 2",
+     "Resta 1",
+     "Suma 1"
+    ],
+    "correcta": "d",
+    "explicacion": "La Tabla F suma 1."
+   },
+   {
+    "n": 5,
+    "pregunta": "Asiento alto (2) más altura no regulable (+1) da en A-1…",
+    "opciones": [
+     "3",
+     "2",
+     "1",
+     "4"
+    ],
+    "correcta": "a",
+    "explicacion": "2 + 1 = 3."
+   },
+   {
+    "n": 6,
+    "pregunta": "Con teléfono = 1 y pantalla = 3, la Tabla B da…",
+    "opciones": [
+     "1",
+     "3",
+     "2",
+     "4"
+    ],
+    "correcta": "c",
+    "explicacion": "Fila 1, columna 3 de la Tabla B: 2."
+   },
+   {
+    "n": 7,
+    "pregunta": "La Tabla D (pantalla y periféricos) equivale a…",
+    "opciones": [
+     "El menor de B y C",
+     "El mayor de B y C",
+     "El promedio",
+     "La suma de B y C"
+    ],
+    "correcta": "b",
+    "explicacion": "Se toma el mayor entre B y C."
+   },
+   {
+    "n": 8,
+    "pregunta": "Según el cuestionario bipolar del informe modelo, una puntuación de 8 o más en un factor implica…",
+    "opciones": [
+     "Repetir la encuesta",
+     "No actuar",
+     "Corregir a mediano plazo",
+     "Suspender la tarea"
+    ],
+    "correcta": "d",
+    "explicacion": "Se debe suspender la tarea."
+   },
+   {
+    "n": 9,
+    "pregunta": "¿Qué planilla del Protocolo SRT 886/15 registra medidas correctivas, plazos y verificación?",
+    "opciones": [
+     "Planilla 3",
+     "Planilla 2",
+     "Planilla 4",
+     "Planilla 1"
+    ],
+    "correcta": "c",
+    "explicacion": "La Planilla 4 recoge medidas correctivas y seguimiento."
+   },
+   {
+    "n": 10,
+    "pregunta": "Dentro de un puesto, ¿qué medida se aplica en último lugar según la jerarquía de control?",
+    "opciones": [
+     "Rediseñar el puesto",
+     "Capacitar",
+     "Organizar el trabajo",
+     "Eliminar el riesgo en el origen"
+    ],
+    "correcta": "b",
+    "explicacion": "La capacitación es la última barrera."
+   }
+  ]
+ }
+]

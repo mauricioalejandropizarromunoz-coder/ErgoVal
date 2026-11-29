@@ -1,0 +1,237 @@
+SEMANA 01 · Fundamentos, factores de riesgo y selección del método
+
+Semana uno. Fundamentos, factores de riesgo y selección del método.
+
+Una evaluación ergonómica no es llenar una planilla. Es responder, con datos, una pregunta: ¿este puesto expone a la persona a un riesgo de lesión, y qué hay que cambiar primero? La planilla solo deja constancia de ese razonamiento.
+
+El proceso tiene siete pasos. Observar el trabajo real. Identificar los factores de riesgo. Elegir el método. Medir. Interpretar. Corregir. Y reevaluar.
+
+Antes de seguir, dos palabras que no son lo mismo: peligro y riesgo. En este curso, peligro y factor de riesgo son sinónimos: la fuente con potencial de causar daño. La definición viene de la Ósha, la agencia de seguridad y salud de Estados Unidos. Y hay una regla que conviene grabar: el peligro se identifica, el riesgo se evalúa. Levantar bolsas de veinticinco kilos es un peligro. Que el índice de levantamiento dé uno coma cuatro, eso es el riesgo.
+
+En Argentina, el marco es el siguiente. La ley diecinueve mil quinientos ochenta y siete, de Higiene y Seguridad. El decreto trescientos cincuenta y uno barra setenta y nueve, que la reglamenta. La resolución doscientos noventa y cinco barra cero tres del Ministerio de Trabajo. La resolución ocho ocho seis barra quince de la ese erre te, que aprueba el Protocolo de Ergonomía. Y la resolución tres mil trescientos cuarenta y cinco barra quince, con las tablas de empuje, tracción y transporte, que derivan de Snuuk y Siriélo.
+
+Un ejemplo: la bolsa de cemento. Una resolución de Comercio limitó la bolsa a veinticinco kilos. Otra de la ese erre te exige medios mecánicos en obra para bolsas de más de veinticinco kilos. Pero ojo: veinticinco kilos es un techo, no un peso seguro.
+
+Los factores de riesgo son siete: posturas forzadas, levantamiento de cargas, empuje y transporte, movimientos repetitivos, ambiente térmico, vibraciones, y la organización del trabajo.
+
+Para describir lesiones se usan los términos médicos: lumbalgia, hernia discal, ciática, síndrome del túnel carpiano, epicondilitis. En cambio, para describir posturas usamos cuello, tronco, brazo y antebrazo.
+
+El método se elige por la pregunta. Postura de miembro superior: Rula. Postura de cuerpo entero: Réba. Tiempo en cada postura: Ouás. Levantamiento: Náiosh. Empuje y transporte: Snuuk y Siriélo. Repetitividad: Ókra, Jota Ese I, y Nam. Calor: Doble ve, be, ge, te. Confort: Fánguer. Oficinas con pantalla: Rosa.
+
+Y para intervenir, el orden es este: primero reducir el riesgo en el origen. Después, sustituir por medios mecánicos. Luego, rediseñar el puesto. Después, organizar el trabajo. Y por último, capacitar. Capacitar es la última barrera, no la primera.
+
+Recuerde: toda evaluación se repite cuando cambia el puesto, cuando aparecen lesiones, o cuando se cumple el plazo.
+
+=========
+
+SEMANA 02 · Fotogrametría con Kinovea y medición angular anatómica
+
+Semana dos. Fotogrametría con Kinóvea y medición angular.
+
+Casi ningún método postural exige medir ángulos: son métodos observacionales. Pero medir sobre la persona, o sobre fotos y video, aporta datos más precisos y enriquece el informe. Diez grados de diferencia, cerca de un límite, pueden cambiar el nivel de riesgo. Por eso conviene medir, y medir bien.
+
+Primer principio: la cámara debe ser perpendicular al plano del movimiento. Para flexión y extensión, se filma desde el costado. Para abducción o inclinación lateral, de frente o de espalda.
+
+Si la cámara está girada cuarenta y cinco grados, un ángulo real de sesenta grados se ve como cincuenta y uno. Ese error alcanza para cambiar un puntaje.
+
+Para filmar: trípode nivelado, a la altura de la cadera o del pecho, a tres o cinco metros de distancia. Incluya una vertical de referencia y una escala. Marque los puntos anatómicos antes de filmar. Y pida consentimiento: la imagen es un dato personal.
+
+Ahora, cómo se miden los ángulos, según los métodos originales. El tronco, respecto de la vertical. El brazo, respecto del eje del tronco. El antebrazo, respecto de la prolongación del eje del brazo. El cuello, respecto de la prolongación del tronco. La muñeca, respecto de la prolongación del antebrazo. Y la flexión de la pierna, en Réba, respecto de la prolongación del muslo.
+
+Atención a un error muy común: confundir el ángulo incluido con el ángulo de flexión. La flexión es ciento ochenta grados menos el ángulo incluido. Si entre brazo y antebrazo hay ciento diez grados incluidos, la flexión del codo es setenta grados, y el antebrazo recibe un punto en Rula, no dos.
+
+En Kinóvea: avance cuadro por cuadro hasta el momento más desfavorable. Trace el eje del brazo y prolónguelo. Con la herramienta de ángulo, ponga el vértice en el codo, un lado sobre el antebrazo y el otro sobre la prolongación del brazo. Lea el valor y rotúlelo.
+
+Si la perspectiva no permite medir, no fuerce el dato. Vuelva a filmar o use un goniómetro.
+
+Recuerde: cámara perpendicular, medir por prolongación, y flexión igual a ciento ochenta menos el ángulo incluido.
+
+=========
+
+SEMANA 03 · Biomecánica laboral y sistema de palancas vertebrales
+
+Semana tres. Biomecánica laboral y sistema de palancas vertebrales.
+
+La columna lumbar tiene discos entre las vértebras. Los más exigidos son ele cuatro, ele cinco, y ele cinco, ese uno. Con compresión repetida, flexión y torsión, el disco se fisura. Así se produce la protrusión, la hernia discal, y a veces la ciática.
+
+Cuando levantamos con el tronco inclinado, la columna actúa como una palanca. El apoyo es el disco. De un lado está la carga, a unos cuarenta centímetros. Del otro, los músculos de la espalda, con un brazo de palanca de apenas cinco centímetros. Para equilibrar, el músculo debe hacer una fuerza ocho veces mayor, y toda esa fuerza se descarga como compresión sobre el disco.
+
+Momento es fuerza por brazo de palanca. Con un modelo simple: cinco kilos sostenidos a cuarenta centímetros, con el tronco inclinado cuarenta y cinco grados, producen unos dos mil newtons de compresión. Eso es más de cuarenta veces el peso de la carga. Con veinte kilos, el modelo llega a unos tres mil trescientos sesenta newtons, casi en el límite de referencia de Náiosh, que es tres mil cuatrocientos. Con veinticinco kilos, lo supera.
+
+La enseñanza: el peso solo dice poco. Mandan la distancia horizontal y la inclinación del tronco.
+
+Las posturas cambian la presión dentro del disco. Sentado, es un cuarenta por ciento mayor que de pie. Inclinado y cargando, más del doble.
+
+La torsión es el factor más agresivo, porque suma fuerzas de cizallamiento. Y la repetición debilita el disco, como un material que se fatiga.
+
+Para reducir la fuerza sobre la columna: acercar la carga al cuerpo, mantener la altura entre la cadera y el pecho, eliminar la torsión girando con los pies, reducir el peso, usar medios mecánicos y reducir la frecuencia.
+
+Un último punto. Un levantamiento ocasional con mala postura puede ser suficiente para lesionar un disco debilitado. Un índice bajo no autoriza a descuidar la postura.
+
+=========
+
+SEMANA 04 · Carga postural: método RULA y muestreo OWAS
+
+Semana cuatro. Carga postural: método Rula y muestreo Ouás.
+
+Primera parte, Rula. Evalúa la carga postural del miembro superior, junto con cuello, tronco y piernas. Evalúa una postura por vez. Da un puntaje de uno a siete y un nivel de actuación de uno a cuatro.
+
+Grupo A: brazo, antebrazo y muñeca. El brazo se mide respecto del eje del tronco. De veinte grados de extensión a veinte de flexión, un punto. De veinte a cuarenta y cinco, dos puntos. De cuarenta y cinco a noventa, tres. Más de noventa, cuatro. Se suma uno si el hombro está elevado o el brazo abducido, y se resta uno si está apoyado.
+
+El antebrazo se mide por prolongación del eje del brazo. Entre sesenta y cien grados, un punto. Fuera de ese rango, dos. Este es el punto que más se confunde: no se mide contra la vertical ni contra el tronco, y se usa la flexión, no el ángulo incluido.
+
+La muñeca: neutra, un punto. Hasta quince grados, dos. Más de quince, tres. Más uno por desviación. Y el giro, uno o dos.
+
+Grupo B: cuello, tronco y piernas. Con la tabla B se obtiene el puntaje B. A los puntajes A y B se les suma el uso muscular y la fuerza, y resultan los puntajes C y D. Con la tabla C se llega al puntaje final.
+
+Un ejemplo. Brazo uno, antebrazo dos, muñeca dos, giro uno: puntaje A dos. Con repetitividad, C es tres. Cuello tres, tronco dos, piernas uno: puntaje B tres. Con repetitividad, D es cuatro. Puntaje final cuatro. Nivel dos: conviene profundizar el estudio y mejorar el puesto.
+
+Segunda parte, Ouás. No evalúa una postura sino el tiempo en cada una. Se observa cada treinta a sesenta segundos y se registra un código de cuatro dígitos: espalda, brazos, piernas y carga. Se recomiendan al menos cien observaciones.
+
+La espalda en Ouás no usa ángulos: uno, recta. Dos, inclinada. Tres, torcida o inclinada de lado. Cuatro, inclinada y torcida.
+
+Con la tabla del método, cada código recibe una categoría de acción, de uno a cuatro. Después se calcula el porcentaje de tiempo en cada categoría, y se identifica qué parte del cuerpo explica el problema.
+
+Y como siempre: después de corregir, se vuelve a evaluar.
+
+=========
+
+SEMANA 05 · Carga postural de cuerpo completo: método REBA
+
+Semana cinco. Carga postural de cuerpo completo: método Réba.
+
+Réba evalúa la postura de todo el cuerpo, con la carga, el agarre y la actividad muscular. Sirve en tareas de pie, con cargas, posturas inestables o cambios bruscos. El puntaje final va de uno a quince, con niveles de cero a cuatro.
+
+Atención: los grupos son distintos a Rula. En Réba, el grupo A es tronco, cuello y piernas. El grupo B es brazo, antebrazo y muñeca.
+
+El tronco se mide respecto de la vertical: erguido, uno; hasta veinte grados, dos; de veinte a sesenta, tres; más de sesenta, cuatro. Se suma uno si hay torsión o inclinación lateral.
+
+El cuello: hasta veinte grados de flexión, uno; más de veinte o extensión, dos.
+
+Las piernas: apoyo bilateral, uno; apoyo unilateral o inestable, dos. Y la flexión de rodilla es un modificador: más uno si está entre treinta y sesenta grados, más dos si supera los sesenta. Se mide respecto de la prolongación del muslo, no de la vertical.
+
+Con la tabla A se obtiene el puntaje A. Se le suma la carga: menos de cinco kilos, cero; de cinco a diez, uno; más de diez, dos.
+
+Grupo B. El brazo se mide respecto del tronco, y si está apoyado, se resta uno. El antebrazo se mide respecto del brazo prolongado: de sesenta a cien grados, uno; fuera de ese rango, dos. La muñeca, hasta quince grados, uno; más de quince, dos.
+
+Con la tabla B se obtiene el puntaje B. Se le suma el agarre, de cero a tres.
+
+Con ambos puntajes, la tabla C da el puntaje C. A ese puntaje se le suma la actividad muscular, una sola vez, y resulta el puntaje final.
+
+Un ejemplo: A prima ocho, B prima cuatro. Tabla C: nueve. Más uno por repetición: diez. Nivel tres, riesgo alto, hay que actuar pronto.
+
+Recuerde el orden: A más carga, B más agarre, tabla C, y al final, la actividad.
+
+=========
+
+SEMANA 06 · Levantamiento manual de cargas: ecuación NIOSH y Res. 295/03
+
+Semana seis. Levantamiento manual de cargas: ecuación Náiosh y resolución doscientos noventa y cinco barra cero tres.
+
+La ecuación de Náiosh calcula el peso máximo recomendado para una tarea concreta. Parte de veintitrés kilos, que es el valor ideal, y lo reduce con seis factores: distancia horizontal, altura, desplazamiento vertical, asimetría, frecuencia y agarre. Se llama RWL, o límite de peso recomendado.
+
+El índice de levantamiento es el peso real dividido el límite recomendado. Si es menor o igual a uno, está dentro de lo recomendado. Entre uno y tres, el riesgo crece. Desde tres, el riesgo es elevado.
+
+Veamos cómo se mide. H es la distancia horizontal, desde el punto medio entre los tobillos hasta el centro de la carga. El factor es veinticinco dividido H. V es la altura de las manos, y el factor es uno menos cero coma cero cero tres, por el valor absoluto de V menos setenta y cinco. D es el desplazamiento vertical. A es el ángulo de giro del tronco, y el factor es uno menos cero coma cero cero tres dos por A.
+
+La frecuencia y el agarre se leen de tablas.
+
+Un ejemplo. Cajas de doce kilos. H cuarenta centímetros. V treinta. D cincuenta. Giro de treinta grados. Dos levantamientos por minuto durante una hora. Agarre regular. El límite recomendado da alrededor de ocho coma ocho kilos, y el índice es uno coma treinta y seis. Está por encima de uno: hay que rediseñar. Si la tarea durara ocho horas, el límite baja a seis coma tres kilos y el índice sube a uno coma nueve.
+
+Para reducir el índice: acercar la carga, que es el factor que más pesa; subir el pallet; eliminar el giro alineando origen y destino; reducir la frecuencia; mejorar el agarre; y reducir el peso o usar ayuda mecánica.
+
+Náiosh no se aplica a levantamientos con una mano, sentado o arrodillado, ni con cargas inestables, ni con empuje o tracción.
+
+La tabla del anexo uno de la resolución doscientos noventa y cinco sirve como un primer filtro. No reemplaza a Náiosh, sobre todo si hay giro o lejanía.
+
+=========
+
+SEMANA 07 · Empuje, tracción y transporte: Snook y Ciriello (Res. SRT 3345/15)
+
+Semana siete. Empuje, tracción y transporte: Snuuk y Siriélo, resolución ese erre te tres mil trescientos cuarenta y cinco barra quince.
+
+Cuando la carga se empuja, se arrastra o se transporta, no corresponde Náiosh. Corresponden las tablas de Snuuk y Siriélo, que la resolución tres mil trescientos cuarenta y cinco incorpora al protocolo argentino.
+
+Para empuje y tracción hay cuatro tablas. Empuje y tracción, cada una con fuerza inicial y fuerza sostenida. La inicial es la que hace falta para arrancar; la sostenida, la que se aplica durante el movimiento. La inicial siempre es mayor.
+
+Los valores dependen de la distancia: dos, ocho, quince, treinta, cuarenta y cinco o sesenta metros. De la frecuencia, desde diez veces por minuto hasta una vez cada ocho horas. Y de la altura del agarre. Las alturas bajas se desaconsejan.
+
+La fuerza real se mide con un dinamómetro, a la altura del agarre. Se registra el pico inicial y el promedio sostenido, con al menos tres mediciones. Un kilo fuerza equivale a nueve coma ocho newtons.
+
+Si la fuerza medida supera el valor de la tabla, hay que corregir.
+
+El transporte se evalúa con la masa acumulada. Es la masa de cada carga por el número de transportes. Por ejemplo, a diez metros, el límite es treinta kilos por minuto. Y el total transportado no debe superar diez mil kilos por día.
+
+Un ejemplo. Bolsas de veinticinco kilos, a diez metros, dos veces por minuto. Son cincuenta kilos por minuto. Supera el límite de treinta. Con bolsas de quince kilos, quedaría justo en el límite.
+
+Un ejemplo con tabla: un hombre empuja un carro a dos metros, una vez por minuto, con el agarre a noventa y cinco centímetros. La tabla permite doscientos sesenta newtons de fuerza inicial. Si el dinamómetro marca doscientos dieciséis, es aceptable.
+
+Para mejorar: ruedas adecuadas y mantenimiento, pisos lisos, asistencia motorizada, distancias más cortas, agarres a la altura correcta, y rotación de tareas.
+
+=========
+
+SEMANA 08 · Movimientos repetitivos: OCRA, JSI y NAM
+
+Semana ocho. Movimientos repetitivos: Ókra, Jota Ese I, y Nam.
+
+Un trabajo es repetitivo por cuánto se repite, con qué fuerza, en qué postura y con qué descanso. Las lesiones típicas son tendinitis, epicondilitis, síndrome del túnel carpiano y dedo en gatillo.
+
+Ókra trabaja con acciones técnicas. Una acción técnica es un movimiento elemental con un fin: tomar, posicionar, apretar o cortar. El índice Ókra es las acciones realizadas dividido las acciones de referencia. La referencia parte de treinta acciones por minuto y se reduce con factores de fuerza, postura, recuperación y otros. Hasta dos coma dos, es aceptable. De dos coma tres a tres coma cinco, está en el límite. Desde tres coma seis, hay riesgo.
+
+La lista de verificación de Ókra, en su versión original, suma puntajes de cinco factores: recuperación, frecuencia, fuerza, postura y factores complementarios. Esa suma se multiplica por un multiplicador de duración. Hasta siete coma cinco, es aceptable. Más de veintidós coma cinco, el riesgo es alto.
+
+Por ejemplo: cuatro, tres, cuatro, seis y dos suman diecinueve. Con ocho horas, el multiplicador es uno. Puntaje diecinueve, riesgo medio.
+
+El Jota Ese I, o índice de tensión del puesto, multiplica seis factores: intensidad del esfuerzo, duración del esfuerzo, esfuerzos por minuto, postura de mano y muñeca, ritmo, y duración diaria. Se multiplican los multiplicadores, no las calificaciones. Hasta tres, probablemente seguro. Más de siete, peligroso.
+
+Un ejemplo: tres por uno coma cinco por uno coma cinco da seis coma setenta y cinco: probablemente peligroso. Si se baja el esfuerzo a ligero, el índice baja a dos coma veinticinco.
+
+Y el Nam, nivel de actividad manual, va de cero a diez. Se combina con la fuerza pico y se compara con el valor de acción y el valor límite.
+
+Medidas: pausas cortas y distribuidas, rotación, menos fuerza, muñeca neutra, y menos ritmo impuesto.
+
+=========
+
+SEMANA 09 · Ambiente térmico: estrés por calor (Res. 295/03) y confort térmico (Fanger / ISO 7730)
+
+Semana nueve. Ambiente térmico: estrés por calor y confort térmico.
+
+Dos preguntas distintas. Estrés por calor: ¿el calor puede dañar la salud? Confort térmico: ¿la persona está cómoda? Para la primera se usa el índice Doble ve, be, ge, te, que en Argentina se llama Te, Ge, Be, Hache. Para la segunda, el método de Fánguer.
+
+El Doble ve, be, ge, te integra la temperatura del aire, la radiación y la humedad. Se mide con tres sensores: bulbo húmedo natural, globo, y bulbo seco.
+
+En interior, o exterior sin sol: cero coma siete por la temperatura de bulbo húmedo, más cero coma tres por la de globo. En exterior con sol: cero coma siete por la de bulbo húmedo, más cero coma dos por la de globo, más cero coma uno por la del aire.
+
+El límite depende de cuán pesado es el trabajo y del régimen de descanso. En la resolución doscientos noventa y cinco, para trabajadores aclimatados, el trabajo moderado continuo tiene un límite de veintiséis coma siete grados. Con setenta y cinco por ciento de trabajo, veintiocho. Con cincuenta y cincuenta, veintinueve coma cuatro.
+
+Un ejemplo. Bulbo húmedo veinticuatro, globo treinta y ocho. El índice da veintiocho coma dos. Excede el trabajo continuo, y excede por poco el setenta y cinco veinticinco. Cumple con cincuenta y cincuenta.
+
+Las medidas, en orden: controlar el calor en origen, reducir el esfuerzo físico, organizar el trabajo con pausas, aclimatar, hidratar, y vigilar la salud.
+
+Ahora, la ceguera institucional. Es cuando una organización deja de ver un riesgo porque siempre estuvo ahí. Acá siempre fue así de caliente. Se rompe con mediciones.
+
+Fánguer predice el voto medio estimado, P, eme, ve, y el porcentaje de personas insatisfechas, P, pe, de. La escala va de menos tres, frío, a más tres, calor. Cero es neutro. Intervienen seis variables: temperatura del aire, temperatura radiante, velocidad del aire, humedad, actividad y ropa. Aun con cero, siempre hay un cinco por ciento de insatisfechos.
+
+=========
+
+SEMANA 10 · Oficinas (método ROSA), Protocolo SRT 886/15 e informe final
+
+Semana diez. Oficinas con método Rosa, protocolo ese erre te ocho ocho seis, e informe final.
+
+Rosa evalúa puestos con pantalla. Mide la desviación respecto de una postura de referencia en cinco elementos: silla, teléfono, pantalla, ratón y teclado. El puntaje final va de uno a diez. Cinco o más es el nivel de acción: hay que cambiar el puesto de inmediato.
+
+La silla se evalúa en cuatro partes: altura del asiento, profundidad, reposabrazos y respaldo. Si no tiene reposabrazos, se puntúa dos. Para cada elemento, el tiempo de uso suma uno si es continuo más de una hora o más de cuatro horas al día, y resta uno si es menor de treinta minutos.
+
+Con las tablas se llega a dos valores: silla, y pantalla con periféricos. El resultado final es el mayor de los dos.
+
+Un ejemplo de la nota técnica mil ciento setenta y tres. Silla seis, pantalla y periféricos cuatro. Resultado seis: acción inmediata. Los aportes principales son la silla y el ratón.
+
+Un detalle: en Rosa, el ángulo de rodilla es el ángulo incluido. No es la flexión de Réba. Hay que aclararlo en el informe.
+
+La norma Íram tres mil setecientos cincuenta y tres describe la postura sentada ideal: muslos horizontales, piernas verticales, antebrazos horizontales, muñecas sin desviar, columna erguida, y línea de visión hasta sesenta grados por debajo de la horizontal.
+
+El protocolo de la resolución ocho ocho seis tiene cuatro planillas. Uno, identificar factores de riesgo. Dos, evaluación inicial. Tres, evaluación con método. Cuatro, medidas correctivas y seguimiento.
+
+Para priorizar se considera la naturaleza del daño, si es reversible, cuántas personas están expuestas, si se puede intervenir, si coexisten varios factores y si hay lesiones previas. Y siempre la jerarquía de control: origen, medios mecánicos, rediseño, organización y, al final, capacitación.
+
+Un buen informe se puede auditar: tiene datos, método, medidas y plazos, y prevé la reevaluación.

@@ -1,0 +1,7 @@
+Curso: Evaluación ergonómica de puestos de trabajo (cohorte 2026)
+01_Cuadernillos: 10 PDFs de estudio (uno por semana).
+02_Evaluaciones: PDF con las 10 evaluaciones y clave docente; evaluaciones.json.
+03_Contenido_Online: diapositivas, imágenes por diapositiva, guiones de audio y glosario fonético; guiones en .txt.
+04_Imagenes: figuras usadas en los cuadernillos e indice_de_figuras.csv.
+05_Prompts_Gemini: prompts para generar las imágenes antes/después.
+06_Datos_Campus: curso.json con todo el contenido estructurado (para integrar en el campus).

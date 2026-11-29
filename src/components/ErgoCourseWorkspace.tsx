@@ -10,10 +10,13 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  Download,
+  ExternalLink,
   FileDown,
   FileText,
   GraduationCap,
   HelpCircle,
+  Image as ImageIcon,
   Lock,
   LogOut,
   Mail,
@@ -25,6 +28,7 @@ import {
   SlidersHorizontal,
   Square,
   Unlock,
+  UploadCloud,
   UserCheck,
   Volume2,
   X,
@@ -73,6 +77,17 @@ import {
 import { AnnotatedCourseMedia } from './AnnotatedCourseMedia';
 import { CourseAvatar3DViewport } from './CourseAvatar3DViewport';
 import { CourseInteractiveLab } from './CourseInteractiveLab';
+import { CampusFileUploadModal } from './CampusFileUploadModal';
+import {
+  CAMPUS_2026_WEEKS,
+  Campus2026Image,
+  Campus2026Question,
+  Campus2026Week,
+  COMPILED_CAMPUS_PDFS,
+  indexToLetter,
+  WEEK_ID_MAP,
+} from '../utils/campus2026Loader';
+import { CampusFigureLightbox } from './CampusFigureLightbox';
 
 interface Props {
   onOpenLabTool?: (workspace: 'evaluador' | 'kate_laminas' | 'ambiente_fisico') => void;
@@ -114,6 +129,19 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
   const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
   const [showCertificateModal, setShowCertificateModal] = useState<boolean>(false);
   const [showAudioOptions, setShowAudioOptions] = useState<boolean>(false);
+  const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
+
+  // Lightbox de figuras y diagramas técnicos en alta definición
+  const [lightboxImage, setLightboxImage] = useState<Campus2026Image | null>(null);
+  const [bookletTab, setBookletTab] = useState<'pdf' | 'notes' | 'figures'>('pdf');
+  const [audioSource, setAudioSource] = useState<'slide' | 'full_week'>('slide');
+
+  // Escuchar evento global para abrir modal de carga desde cualquier parte del campus
+  useEffect(() => {
+    const handleOpenUpload = () => setIsUploadModalOpen(true);
+    window.addEventListener('open-campus-upload-modal', handleOpenUpload);
+    return () => window.removeEventListener('open-campus-upload-modal', handleOpenUpload);
+  }, []);
 
   // Modo Docente (auditoría / desbloqueo total para demos y clases en vivo)
   const [teacherMode, setTeacherMode] = useState<boolean>(false);
@@ -145,10 +173,12 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
   });
   const [voiceOptions, setVoiceOptions] = useState<NarratorVoiceOption[]>([]);
   const [selectedVoiceURI, setSelectedVoiceURI] = useState<string>('');
-  const [speechRate, setSpeechRate] = useState<number>(0.86);
+  const [speechRate, setSpeechRate] = useState<number>(0.88);
   const [autoNarrateOnSlide, setAutoNarrateOnSlide] = useState<boolean>(false);
 
-  const totalChapters = ERGO_ARGENTINA_CHAPTERS.length;
+  const totalChapters = CAMPUS_2026_WEEKS.length;
+  const activeWeek: Campus2026Week =
+    CAMPUS_2026_WEEKS[activeChapterIdx] || CAMPUS_2026_WEEKS[0];
   const activeChapter: CourseChapter =
     ERGO_ARGENTINA_CHAPTERS[activeChapterIdx] || ERGO_ARGENTINA_CHAPTERS[0];
   const activeSlide =
@@ -157,9 +187,16 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
   const activeBooklet: CourseReadingBooklet =
     ERGO_READING_BOOKLETS[activeChapter.id] || ERGO_READING_BOOKLETS['u01_fundamentos_metodo'];
 
+  const activeAudioScript = useMemo(() => {
+    if (audioSource === 'full_week' && activeWeek.guionAudio) {
+      return activeWeek.guionAudio;
+    }
+    return activeSlide.narrationScript;
+  }, [audioSource, activeWeek.guionAudio, activeSlide.narrationScript]);
+
   const slideSentences = useMemo(
-    () => splitPedagogicalSentences(activeSlide.narrationScript),
-    [activeSlide.narrationScript],
+    () => splitPedagogicalSentences(activeAudioScript),
+    [activeAudioScript],
   );
 
   // Suscripción Auth Firebase
@@ -251,26 +288,26 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
     }
   }, [selectedVoiceURI]);
 
-  // Detener o auto-narrar al cambiar de diapositiva
+  // Detener o auto-narrar al cambiar de diapositiva o fuente de audio
   useEffect(() => {
     narratorRef.current?.stop();
     if (user && autoNarrateOnSlide && courseViewMode === 'classroom') {
       const timer = window.setTimeout(() => {
-        narratorRef.current?.speakScript(activeSlide.narrationScript);
+        narratorRef.current?.speakScript(activeAudioScript);
       }, 240);
       return () => window.clearTimeout(timer);
     }
     return undefined;
-  }, [activeChapterIdx, activeSlideIdx, courseViewMode, autoNarrateOnSlide, user, activeSlide.narrationScript]);
+  }, [activeChapterIdx, activeSlideIdx, courseViewMode, autoNarrateOnSlide, user, activeAudioScript]);
 
-  // Resetear o precargar examen al cambiar de capítulo
+  // Resetear o precargar examen de 10 preguntas al cambiar de semana
   useEffect(() => {
-    const saved = quizAttempts[activeChapter.id];
-    if (saved && Array.isArray(saved.selectedAnswers)) {
+    const saved = quizAttempts[activeWeek.id];
+    if (saved && Array.isArray(saved.selectedAnswers) && saved.selectedAnswers.length > 0) {
       const prefill: Record<string, number> = {};
-      activeChapter.quiz.forEach((q, idx) => {
+      activeWeek.evaluacion.forEach((q, idx) => {
         if (typeof saved.selectedAnswers[idx] === 'number') {
-          prefill[q.id] = saved.selectedAnswers[idx];
+          prefill[`${activeWeek.id}_q${q.n}`] = saved.selectedAnswers[idx];
         }
       });
       setSelectedAnswers(prefill);
@@ -280,10 +317,10 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
       setQuizSubmitted(false);
     }
     setQuizSaveError(null);
-  }, [activeChapter.id, activeChapter.quiz, quizAttempts]);
+  }, [activeWeek.id, activeWeek.evaluacion, quizAttempts]);
 
   const completedChapterIds = useMemo(() => {
-    const validIds = new Set(ERGO_ARGENTINA_CHAPTERS.map((c) => c.id));
+    const validIds = new Set(CAMPUS_2026_WEEKS.map((c) => c.id));
     const set = new Set<string>(
       (profile?.completedChapterIds || []).filter((id) => validIds.has(id)),
     );
@@ -296,7 +333,7 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
   const allChaptersPassed = completedChapterIds.length >= totalChapters;
 
   const averageQuizScore = useMemo(() => {
-    const scores = ERGO_ARGENTINA_CHAPTERS.map((c) => quizAttempts[c.id]?.score).filter(
+    const scores = CAMPUS_2026_WEEKS.map((c) => quizAttempts[c.id]?.score).filter(
       (s): s is number => typeof s === 'number',
     );
     if (scores.length === 0) return 0;
@@ -316,7 +353,7 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
       return { isUnlocked: true, unlockDate: null, reason: 'Semana 1 inicial' };
     }
 
-    const prevPassed = completedChapterIds.includes(ERGO_ARGENTINA_CHAPTERS[chapterIdx - 1].id);
+    const prevPassed = completedChapterIds.includes(CAMPUS_2026_WEEKS[chapterIdx - 1].id);
     const createdAtMs = profile?.createdAt?.toDate
       ? profile.createdAt.toDate().getTime()
       : Date.now();
@@ -348,6 +385,7 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
     const clampedSl = Math.max(0, Math.min(ch.slides.length - 1, slideIdx));
     setActiveChapterIdx(clampedCh);
     setActiveSlideIdx(clampedSl);
+    setAudioSource('slide');
     setCourseViewMode('classroom');
     persistNavigation(ch.id, clampedSl);
   };
@@ -355,14 +393,32 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
   const openReadingBooklet = (chapterIdx: number) => {
     const clampedCh = Math.max(0, Math.min(totalChapters - 1, chapterIdx));
     setActiveChapterIdx(clampedCh);
+    setBookletTab('pdf');
     setCourseViewMode('reading_booklet');
-    setReadBooklets((prev) => ({ ...prev, [ERGO_ARGENTINA_CHAPTERS[clampedCh].id]: true }));
+    setReadBooklets((prev) => ({ ...prev, [CAMPUS_2026_WEEKS[clampedCh].id]: true }));
   };
 
   const openExamRoom = (chapterIdx: number) => {
     const clampedCh = Math.max(0, Math.min(totalChapters - 1, chapterIdx));
     setActiveChapterIdx(clampedCh);
     setCourseViewMode('exam_room');
+    const chId = CAMPUS_2026_WEEKS[clampedCh].id;
+    const att = quizAttempts[chId];
+    if (att && Array.isArray(att.selectedAnswers) && att.selectedAnswers.length > 0) {
+      const map: Record<string, number> = {};
+      const wk = CAMPUS_2026_WEEKS[clampedCh];
+      wk.evaluacion.forEach((q, idx) => {
+        if (typeof att.selectedAnswers[idx] === 'number') {
+          map[`${chId}_q${q.n}`] = att.selectedAnswers[idx];
+        }
+      });
+      setSelectedAnswers(map);
+      setQuizSubmitted(true);
+    } else {
+      setSelectedAnswers({});
+      setQuizSubmitted(false);
+    }
+    setQuizSaveError(null);
   };
 
   const handleSlidePrev = () => {
@@ -433,20 +489,22 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
     }
   };
 
-  // Handler de corrección y guardado de Multiple Choice
+  // Handler de corrección y guardado de Multiple Choice (10 preguntas por semana)
   const handleSubmitQuiz = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
-    const total = activeChapter.quiz.length;
-    const answersArr = activeChapter.quiz.map((q) => selectedAnswers[q.id] ?? -1);
+    const total = activeWeek.evaluacion.length;
+    const answersArr = activeWeek.evaluacion.map(
+      (q) => selectedAnswers[`${activeWeek.id}_q${q.n}`] ?? -1,
+    );
     if (answersArr.some((a) => a < 0)) {
-      setQuizSaveError('Respondé todas las preguntas de la evaluación antes de calificar.');
+      setQuizSaveError('Respondé las 10 preguntas de la evaluación antes de calificar.');
       return;
     }
 
     setQuizSaveError(null);
     let correctCount = 0;
-    activeChapter.quiz.forEach((q: CourseQuizQuestion, idx: number) => {
+    activeWeek.evaluacion.forEach((q, idx) => {
       if (answersArr[idx] === q.correctIndex) correctCount += 1;
     });
     const score = Math.round((correctCount / total) * 100);
@@ -458,7 +516,7 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
       await saveChapterQuizAttempt(
         user.uid,
         {
-          chapterId: activeChapter.id,
+          chapterId: activeWeek.id,
           score,
           correctCount,
           totalQuestions: total,
@@ -494,7 +552,37 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
 
   if (!user) {
     return (
-      <div className="max-w-[1100px] mx-auto px-4 py-8 sm:py-12">
+      <div className="max-w-[1100px] mx-auto px-4 py-6 sm:py-10 space-y-4">
+        <CampusFileUploadModal
+          isOpen={isUploadModalOpen}
+          onClose={() => setIsUploadModalOpen(false)}
+        />
+
+        {/* BANNER TEMPORAL DE SUBIDA DIRECTA PREVIO A INGRESO */}
+        <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-lg p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-1.5 rounded-md bg-amber-200 text-amber-900 shrink-0">
+              <UploadCloud className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="font-bold text-amber-950">
+                ¿Querés subir material complementario para el campus?
+              </span>
+              <p className="text-[11px] text-amber-900/80">
+                Podés subir PDFs de cuadernillos, fotos de operarios y archivos JSON directamente al servidor sin necesidad de registrarte primero.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsUploadModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer whitespace-nowrap transition-colors shadow-xs"
+          >
+            <UploadCloud className="w-4 h-4" />
+            <span>Subir Archivos (Temporal: PDF · Fotos · JSON)</span>
+          </button>
+        </div>
+
         <div className="bg-white border border-slate-200 rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xs">
           {/* Columna Izquierda: Presentación Institucional */}
           <div className="lg:col-span-7 bg-slate-900 text-white p-6 sm:p-10 flex flex-col justify-between space-y-8">
@@ -796,6 +884,10 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
     return (
       <div className="max-w-[1200px] mx-auto px-3 sm:px-6 py-6 space-y-6">
         {renderCertificateModal()}
+        <CampusFileUploadModal
+          isOpen={isUploadModalOpen}
+          onClose={() => setIsUploadModalOpen(false)}
+        />
 
         {/* CABECERA DEL CAMPUS: BIENVENIDA + BARRA DE PROGRESO */}
         <div className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-4 shadow-xs">
@@ -820,6 +912,20 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {/* Botón temporal de subida de archivos al campus */}
+              <button
+                type="button"
+                onClick={() => setIsUploadModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer shadow-sm border border-amber-600 transition-all"
+                title="Subir archivos PDF, fotos o JSON para completar el campus"
+              >
+                <UploadCloud className="w-4 h-4 text-slate-950" />
+                <span>Subir Archivos (Temporal)</span>
+                <span className="px-1.5 py-0.2 rounded bg-amber-600 text-white text-[10px] font-mono uppercase font-bold">
+                  PDF · Fotos · JSON
+                </span>
+              </button>
+
               {/* Interruptor Modo Docente para previsualización de todas las semanas */}
               {(isTeacherUser || profile?.role === 'instructor') && (
                 <button
@@ -867,6 +973,37 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
               />
             </div>
           </div>
+        </div>
+
+        {/* BANNER TEMPORAL DE CARGA DE MATERIAL DEL CAMPUS */}
+        <div className="bg-gradient-to-r from-amber-50 via-orange-50 to-amber-100/60 border border-amber-300 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+          <div className="flex items-start gap-3">
+            <div className="p-2.5 rounded-lg bg-amber-200 text-amber-900 border border-amber-300 shrink-0">
+              <UploadCloud className="w-5 h-5" />
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-sm font-bold text-slate-950">
+                  Carga de Material para Completar el Campus (Herramienta Temporal)
+                </h3>
+                <span className="px-2 py-0.5 rounded bg-amber-300 text-amber-950 text-[10px] font-mono font-bold uppercase">
+                  Temporal Activo
+                </span>
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed max-w-2xl">
+                Subí aquí los <strong>cuadernillos de cátedra en PDF</strong>, <strong>fotografías de puestos y operarios</strong> (Kinovea / posturas) y <strong>archivos JSON</strong> (preguntas de evaluación, temarios o datos de cursada). Los archivos se guardan directamente en el servidor.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsUploadModalOpen(true)}
+            className="px-4 py-2.5 rounded-md bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer whitespace-nowrap transition-colors shadow-sm inline-flex items-center gap-2 shrink-0"
+          >
+            <UploadCloud className="w-4 h-4" />
+            <span>Abrir Cargador de Archivos</span>
+          </button>
         </div>
 
         {/* SECCIÓN 1: CRONOGRAMA ACADÉMICO DE 10 SEMANAS */}
@@ -1078,11 +1215,17 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
   }
 
   // =========================================================================
-  // VISTA 2: CUADERNILLO DE CÁTEDRA SEMANAL (LECTURA IMPRIMIBLE EN PDF)
+  // VISTA 2: CUADERNILLO DE CÁTEDRA SEMANAL (PDF OFICIAL + LECTURA)
   // =========================================================================
   if (courseViewMode === 'reading_booklet') {
+    const currentWeekInfo = CAMPUS_2026_WEEKS[activeChapterIdx] || CAMPUS_2026_WEEKS[0];
     return (
-      <div className="max-w-[960px] mx-auto px-4 py-6 space-y-6">
+      <div className="max-w-[1000px] mx-auto px-4 py-6 space-y-6">
+        <CampusFileUploadModal
+          isOpen={isUploadModalOpen}
+          onClose={() => setIsUploadModalOpen(false)}
+        />
+
         {/* Barra superior del lector */}
         <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <button
@@ -1095,209 +1238,453 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
           </button>
 
           <span className="text-xs font-mono font-bold text-slate-700">
-            Cuadernillo de Estudio · Semana {activeChapter.number} de {totalChapters}
+            Cuadernillo Oficial 2026 · Semana {activeChapter.number} de {totalChapters}
           </span>
 
           <div className="flex items-center gap-2">
+            <a
+              href={currentWeekInfo.cuadernilloPdfUrl}
+              download={currentWeekInfo.cuadernilloPdfFileName}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+              title="Descargar Cuadernillo PDF oficial"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Descargar PDF ({currentWeekInfo.cuadernilloPdfSizeLabel})</span>
+            </a>
+
             <button
               type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+              onClick={() => setIsUploadModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer border border-amber-600 transition-colors shadow-xs"
+              title="Subir archivos (PDF, fotos, JSON)"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Imprimir / PDF</span>
+              <UploadCloud className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Subir Material</span>
             </button>
+
             <button
               type="button"
               onClick={() => openClassroom(activeChapterIdx, 0)}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
-              <span>Ir a las Diapositivas</span>
+              <span>Ir a Diapositivas</span>
             </button>
           </div>
         </div>
 
-        {/* Cuerpo del Cuadernillo con formato académico */}
-        <article className="bg-white border border-slate-300 rounded-lg p-6 sm:p-12 space-y-8 shadow-sm text-slate-900 leading-relaxed font-serif">
-          {/* Encabezado formal de Cátedra */}
-          <header className="border-b-2 border-slate-900 pb-5 space-y-2 text-left">
-            <p className="text-xs font-mono tracking-wider uppercase text-slate-600 font-sans">
-              {activeBooklet.authorHeader}
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-bold font-serif text-slate-950">
-              Unidad {activeChapter.number}: {activeBooklet.title}
-            </h1>
-            <p className="text-xs font-mono text-slate-600 font-sans">
-              {activeBooklet.normativeHeader}
-            </p>
-          </header>
-
-          {/* Caja del Axioma Rector (Peligros vs Riesgos) */}
-          <div className="bg-sky-50/70 border border-sky-200 p-4 rounded-lg font-sans text-xs sm:text-[13px] text-sky-950 space-y-2 print:break-inside-avoid">
-            <p className="font-bold uppercase tracking-wider text-[11px] text-sky-900">
-              Axioma de Cátedra y Normas OSHA / SRT 886/15
-            </p>
-            <p className="leading-relaxed whitespace-pre-line">{activeBooklet.axiomBox}</p>
-          </div>
-
-          {/* Aclaración pericial sobre Kinovea */}
-          {activeBooklet.kinoveaNote && (
-            <div className="bg-amber-50/70 border border-amber-200 p-4 rounded-lg font-sans text-xs text-amber-950 space-y-1 print:break-inside-avoid">
-              <p className="font-bold text-[11px] uppercase tracking-wider text-amber-900">
-                Aclaración sobre Medición de Ángulos en RULA / REBA
-              </p>
-              <p className="leading-relaxed">{activeBooklet.kinoveaNote}</p>
+        {/* Panel limpio de acceso y descarga al Cuadernillo PDF oficial de la Cohorte 2026 */}
+        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-sky-950 text-white rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md border border-slate-700">
+          <div className="space-y-2 text-center sm:text-left">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold border border-amber-500/30">
+              <FileText className="w-4 h-4 text-amber-400" />
+              <span>Cuadernillo Oficial de Cátedra · Semana {activeChapter.number}</span>
             </div>
-          )}
-
-          {/* Resumen Ejecutivo */}
-          <div className="space-y-2">
-            <h2 className="text-lg font-bold font-sans text-slate-900 border-b border-slate-200 pb-1">
-              Introducción y Enfoque del Puesto
+            <h2 className="text-lg sm:text-xl font-bold text-white">
+              {currentWeekInfo.cuadernilloPdfFileName}
             </h2>
-            <p className="text-sm text-slate-800 leading-relaxed">
-              {activeBooklet.executiveSummary}
+            <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
+              Documento oficial de estudio (Cohorte 2026) con {currentWeekInfo.cuadernilloPdfSizeLabel}. Descargalo o abrilo en pantalla completa para una lectura cómoda sin restricciones.
             </p>
           </div>
 
-          {/* Trastornos que previene */}
-          <div className="bg-slate-50 border border-slate-200 p-4 rounded-lg font-sans text-xs text-slate-800 space-y-1.5 print:break-inside-avoid">
-            <p className="font-bold text-slate-900">
-              Trastornos Musculoesqueléticos (TME) que se buscan prevenir:
-            </p>
-            <p className="leading-relaxed">{activeBooklet.disordersPrevented}</p>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={currentWeekInfo.cuadernilloPdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2.5 rounded bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs transition-colors shadow-sm inline-flex items-center gap-2"
+            >
+              <span>Abrir PDF ↗</span>
+            </a>
+            <a
+              href={currentWeekInfo.cuadernilloPdfUrl}
+              download={currentWeekInfo.cuadernilloPdfFileName}
+              className="px-4 py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-sm inline-flex items-center gap-2"
+            >
+              <Download className="w-4 h-4" />
+              <span>Descargar ({currentWeekInfo.cuadernilloPdfSizeLabel})</span>
+            </a>
           </div>
+        </div>
 
-          {/* Secciones desarrolladas con láminas 3D del libro, fotografías reales y tablas */}
-          <div className="space-y-8 pt-2">
-            {activeBooklet.sections.map((sec, sIdx) => {
-              const paragraphs = sec.content.split(/\n\n+/).filter(Boolean);
-              const workerPhotoUrl = sec.photoKey ? BOOKLET_WORKER_PHOTOS[sec.photoKey] : null;
-              return (
-                <section key={sIdx} className="space-y-4 border-t border-slate-100 pt-5 first:border-t-0 first:pt-0">
-                  <h3 className="text-base sm:text-lg font-bold font-sans text-slate-950">
-                    {sec.subtitle}
-                  </h3>
+        {/* Selector de modo de lectura del Cuadernillo */}
+        <div className="flex flex-wrap border-b border-slate-200 gap-2 bg-slate-100 p-1.5 rounded-lg">
+          <button
+            type="button"
+            onClick={() => setBookletTab('pdf')}
+            className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-bold transition-all cursor-pointer ${
+              bookletTab === 'pdf'
+                ? 'bg-white text-sky-950 shadow-xs border border-slate-200'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <FileText className="w-4 h-4 text-sky-700" />
+            <span>Documento PDF Oficial (Lectura Completa)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setBookletTab('notes')}
+            className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-bold transition-all cursor-pointer ${
+              bookletTab === 'notes'
+                ? 'bg-white text-sky-950 shadow-xs border border-slate-200'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <BookOpen className="w-4 h-4 text-emerald-700" />
+            <span>Guía Resumen y Tablas de Cátedra</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setBookletTab('figures')}
+            className={`flex-1 min-w-[200px] flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-bold transition-all cursor-pointer ${
+              bookletTab === 'figures'
+                ? 'bg-white text-sky-950 shadow-xs border border-slate-200'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <ImageIcon className="w-4 h-4 text-amber-600" />
+            <span>Figuras y Láminas ({currentWeekInfo.imagenes.length})</span>
+          </button>
+        </div>
 
-                  {/* Párrafos bien estructurados (separando bloques de cálculo/taller de la narrativa) */}
-                  <div className="space-y-3">
-                    {paragraphs.map((para, pIdx) => {
-                      const isCalcBlock =
-                        /^(Enunciado|Resolución|Paso \d|Dictamen|Medidas|Fórmulas|1\)|2\)|3\)|4\)|5\)|Cálculo)/i.test(
-                          para.trim(),
-                        );
-                      return isCalcBlock ? (
-                        <div
-                          key={pIdx}
-                          className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 sm:p-4 font-sans text-xs sm:text-[13px] text-slate-800 leading-relaxed whitespace-pre-line print:break-inside-avoid"
-                        >
-                          {para}
-                        </div>
-                      ) : (
-                        <p key={pIdx} className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">
-                          {para}
-                        </p>
-                      );
-                    })}
-                  </div>
+        {/* PESTAÑA 1: VISOR NATIVO DE PDF OFICIAL */}
+        {bookletTab === 'pdf' && (
+          <div className="bg-white border border-slate-300 rounded-lg overflow-hidden shadow-sm space-y-0">
+            <div className="bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                <span className="font-mono font-semibold">
+                  {currentWeekInfo.cuadernilloPdfFileName}
+                </span>
+                <span className="text-slate-400">·</span>
+                <span className="text-slate-300">{currentWeekInfo.cuadernilloPdfSizeLabel}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={currentWeekInfo.cuadernilloPdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded font-semibold inline-flex items-center gap-1.5 border border-slate-700 transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Pantalla Completa ↗</span>
+                </a>
+                <a
+                  href={currentWeekInfo.cuadernilloPdfUrl}
+                  download={currentWeekInfo.cuadernilloPdfFileName}
+                  className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded font-semibold inline-flex items-center gap-1.5 transition-colors shadow-xs"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Descargar PDF</span>
+                </a>
+              </div>
+            </div>
 
-                  {/* Fotografía técnica de trabajador en planta si aplica */}
-                  {workerPhotoUrl && (
-                    <figure className="my-3 border border-slate-200 rounded-lg overflow-hidden bg-slate-950 font-sans max-w-2xl print:break-inside-avoid">
-                      <img
-                        src={workerPhotoUrl}
-                        alt={sec.photoCaption || sec.subtitle}
-                        className="w-full max-h-64 object-cover"
-                      />
-                      {sec.photoCaption && (
-                        <figcaption className="px-3.5 py-2 bg-slate-900 text-slate-200 text-[11px] leading-snug">
-                          {sec.photoCaption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  )}
+            <div className="w-full bg-slate-100 min-h-[750px] relative">
+              <iframe
+                src={currentWeekInfo.cuadernilloPdfUrl}
+                title={currentWeekInfo.cuadernilloPdfFileName}
+                className="w-full h-[850px] border-0"
+              />
+            </div>
 
-                  {/* Lámina visual con figuras 3D de referencia o esquema normativo */}
-                  {sec.visualPlateId && <CourseVisualPlate plateId={sec.visualPlateId} />}
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+              <p>
+                Documento oficial verificado en el servidor ({currentWeekInfo.cuadernilloPdfSizeLabel}).
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReadBooklets((prev) => ({ ...prev, [activeChapter.id]: true }));
+                    setCourseViewMode('campus');
+                  }}
+                  className="px-4 py-2 rounded bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer"
+                >
+                  Completar Lectura y Volver al Campus
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openClassroom(activeChapterIdx, 0)}
+                  className="px-4 py-2 rounded bg-sky-700 hover:bg-sky-800 text-white font-semibold cursor-pointer"
+                >
+                  Iniciar Clase en Diapositivas →
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
-                  {/* Figuras posturales complementarias del libro de referencia (tamaño moderado) */}
-                  {sec.bookFigures && sec.bookFigures.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3 font-sans print:break-inside-avoid">
-                      {sec.bookFigures.map((bf, bfIdx) => (
-                        <figure
-                          key={bfIdx}
-                          className="border border-slate-200 rounded-lg overflow-hidden bg-white flex flex-col justify-between"
-                        >
-                          <div className="p-3 flex items-center justify-center bg-white">
-                            <img
-                              src={bf.src}
-                              alt={bf.caption}
-                              className="max-h-48 w-auto object-contain"
-                            />
+        {/* PESTAÑA 2: CONTENIDO ACADÉMICO Y NOTAS DE CÁTEDRA */}
+        {bookletTab === 'notes' && (
+          <article className="bg-white border border-slate-300 rounded-lg p-6 sm:p-12 space-y-8 shadow-sm text-slate-900 leading-relaxed font-serif">
+            {/* Encabezado formal de Cátedra */}
+            <header className="border-b-2 border-slate-900 pb-5 space-y-2 text-left">
+              <p className="text-xs font-mono tracking-wider uppercase text-slate-600 font-sans">
+                {activeBooklet.authorHeader}
+              </p>
+              <h1 className="text-2xl sm:text-3xl font-bold font-serif text-slate-950">
+                Unidad {activeChapter.number}: {activeBooklet.title}
+              </h1>
+              <p className="text-xs font-mono text-slate-600 font-sans">
+                {activeBooklet.normativeHeader}
+              </p>
+            </header>
+
+            {/* Caja del Axioma Rector (Peligros vs Riesgos) */}
+            <div className="bg-sky-50/70 border border-sky-200 p-4 rounded-lg font-sans text-xs sm:text-[13px] text-sky-950 space-y-2 print:break-inside-avoid">
+              <p className="font-bold uppercase tracking-wider text-[11px] text-sky-900">
+                Axioma de Cátedra y Normas OSHA / SRT 886/15
+              </p>
+              <p className="leading-relaxed whitespace-pre-line">{activeBooklet.axiomBox}</p>
+            </div>
+
+            {/* Aclaración pericial sobre Kinovea */}
+            {activeBooklet.kinoveaNote && (
+              <div className="bg-amber-50/70 border border-amber-200 p-4 rounded-lg font-sans text-xs text-amber-950 space-y-1 print:break-inside-avoid">
+                <p className="font-bold text-[11px] uppercase tracking-wider text-amber-900">
+                  Aclaración sobre Medición de Ángulos en RULA / REBA
+                </p>
+                <p className="leading-relaxed">{activeBooklet.kinoveaNote}</p>
+              </div>
+            )}
+
+            {/* Resumen Ejecutivo */}
+            <div className="space-y-2">
+              <h2 className="text-lg font-bold font-sans text-slate-900 border-b border-slate-200 pb-1">
+                Introducción y Enfoque del Puesto
+              </h2>
+              <p className="text-sm text-slate-800 leading-relaxed">
+                {activeBooklet.executiveSummary}
+              </p>
+            </div>
+
+            {/* Trastornos que previene */}
+            <div className="bg-slate-50 border border-slate-200 p-4 rounded-lg font-sans text-xs text-slate-800 space-y-1.5 print:break-inside-avoid">
+              <p className="font-bold text-slate-900">
+                Trastornos Musculoesqueléticos (TME) que se buscan prevenir:
+              </p>
+              <p className="leading-relaxed">{activeBooklet.disordersPrevented}</p>
+            </div>
+
+            {/* Secciones desarrolladas con láminas 3D del libro, fotografías reales y tablas */}
+            <div className="space-y-8 pt-2">
+              {activeBooklet.sections.map((sec, sIdx) => {
+                const paragraphs = sec.content.split(/\n\n+/).filter(Boolean);
+                const workerPhotoUrl = sec.photoKey ? BOOKLET_WORKER_PHOTOS[sec.photoKey] : null;
+                return (
+                  <section key={sIdx} className="space-y-4 border-t border-slate-100 pt-5 first:border-t-0 first:pt-0">
+                    <h3 className="text-base sm:text-lg font-bold font-sans text-slate-950">
+                      {sec.subtitle}
+                    </h3>
+
+                    {/* Párrafos estructurados */}
+                    <div className="space-y-3">
+                      {paragraphs.map((para, pIdx) => {
+                        const isCalcBlock =
+                          /^(Enunciado|Resolución|Paso \d|Dictamen|Medidas|Fórmulas|1\)|2\)|3\)|4\)|5\)|Cálculo)/i.test(
+                            para.trim(),
+                          );
+                        return isCalcBlock ? (
+                          <div
+                            key={pIdx}
+                            className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 sm:p-4 font-sans text-xs sm:text-[13px] text-slate-800 leading-relaxed whitespace-pre-line print:break-inside-avoid"
+                          >
+                            {para}
                           </div>
-                          <figcaption className="px-3 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700 leading-snug">
-                            {bf.caption}
-                          </figcaption>
-                        </figure>
-                      ))}
+                        ) : (
+                          <p key={pIdx} className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+                            {para}
+                          </p>
+                        );
+                      })}
                     </div>
-                  )}
 
-                  {/* Tabla de referencia normativa */}
-                  {sec.referenceTable && <BookletReferenceTable table={sec.referenceTable} />}
+                    {/* Fotografía técnica de trabajador en planta si aplica */}
+                    {workerPhotoUrl && (
+                      <figure className="my-3 border border-slate-200 rounded-lg overflow-hidden bg-slate-950 font-sans max-w-2xl print:break-inside-avoid">
+                        <img
+                          src={workerPhotoUrl}
+                          alt={sec.photoCaption || sec.subtitle}
+                          className="w-full max-h-80 object-contain mx-auto bg-slate-950"
+                        />
+                        {sec.photoCaption && (
+                          <figcaption className="px-3.5 py-2 bg-slate-900 text-slate-200 text-[11px] leading-snug">
+                            {sec.photoCaption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
 
-                  {sec.bulletPoints && sec.bulletPoints.length > 0 && (
-                    <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-[13px] text-slate-700 font-sans pl-2">
-                      {sec.bulletPoints.map((bp, bIdx) => (
-                        <li key={bIdx} className="leading-relaxed">
-                          {bp}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              );
-            })}
+                    {/* Lámina visual con figuras 3D de referencia o esquema normativo */}
+                    {sec.visualPlateId && <CourseVisualPlate plateId={sec.visualPlateId} />}
+
+                    {/* Figuras posturales complementarias del libro de referencia */}
+                    {sec.bookFigures && sec.bookFigures.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3 font-sans print:break-inside-avoid">
+                        {sec.bookFigures.map((bf, bfIdx) => (
+                          <figure
+                            key={bfIdx}
+                            className="border border-slate-200 rounded-lg overflow-hidden bg-white flex flex-col justify-between"
+                          >
+                            <div className="p-3 flex items-center justify-center bg-white">
+                              <img
+                                src={bf.src}
+                                alt={bf.caption}
+                                className="max-h-48 w-auto object-contain"
+                              />
+                            </div>
+                            <figcaption className="px-3 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700 leading-snug">
+                              {bf.caption}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Tabla de referencia normativa */}
+                    {sec.referenceTable && <BookletReferenceTable table={sec.referenceTable} />}
+
+                    {sec.bulletPoints && sec.bulletPoints.length > 0 && (
+                      <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-[13px] text-slate-700 font-sans pl-2">
+                        {sec.bulletPoints.map((bp, bIdx) => (
+                          <li key={bIdx} className="leading-relaxed">
+                            {bp}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+
+            {/* Lista de Comprobación en Campo */}
+            <div className="border-t border-slate-200 pt-6 space-y-3 font-sans">
+              <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider text-xs">
+                Checklist para la Auditoría en Planta / Puesto Real
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-700">
+                {activeBooklet.fieldChecklist.map((chk, cIdx) => (
+                  <li key={cIdx} className="flex items-start gap-2 bg-slate-50 p-2.5 rounded border border-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span className="leading-relaxed">{chk}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Pie del cuadernillo */}
+            <footer className="border-t border-slate-200 pt-6 flex flex-wrap items-center justify-between gap-3 text-xs font-sans text-slate-600">
+              <button
+                type="button"
+                onClick={() => {
+                  setReadBooklets((prev) => ({ ...prev, [activeChapter.id]: true }));
+                  setCourseViewMode('campus');
+                }}
+                className="px-4 py-2 rounded bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer"
+              >
+                Completar Lectura y Volver al Campus
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openClassroom(activeChapterIdx, 0)}
+                className="px-4 py-2 rounded bg-sky-700 hover:bg-sky-800 text-white font-semibold cursor-pointer"
+              >
+                Iniciar Clase en Diapositivas →
+              </button>
+            </footer>
+          </article>
+        )}
+
+        {/* PESTAÑA 3: GALERÍA DE FIGURAS Y LÁMINAS TÉCNICAS */}
+        {bookletTab === 'figures' && (
+          <div className="bg-white border border-slate-300 rounded-lg p-6 space-y-6 shadow-sm">
+            <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-slate-900">
+                  Láminas e Ilustraciones Técnicas de la Unidad {activeChapter.number}
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {currentWeekInfo.imagenes.length} figuras oficiales registradas en el corpus de cátedra.
+                </p>
+              </div>
+            </div>
+
+            {currentWeekInfo.imagenes.length === 0 ? (
+              <div className="text-center py-12 text-slate-400 text-xs">
+                No hay figuras adicionales registradas para esta unidad en particular.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {currentWeekInfo.imagenes.map((img, iIdx) => (
+                  <div
+                    key={iIdx}
+                    onClick={() => setLightboxImage(img)}
+                    className="border border-slate-200 rounded-lg overflow-hidden bg-slate-50 hover:border-sky-400 transition-colors cursor-pointer group flex flex-col justify-between"
+                  >
+                    <div className="p-3 bg-white flex items-center justify-center min-h-[160px] max-h-[220px] overflow-hidden">
+                      <img
+                        src={img.url}
+                        alt={img.pie}
+                        className="max-h-[180px] w-auto object-contain group-hover:scale-105 transition-transform"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-700 leading-snug">
+                      <p className="font-semibold text-slate-900 line-clamp-2">{img.pie}</p>
+                      <p className="text-[10px] font-mono text-slate-400 mt-1">{img.archivo}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
+        )}
 
-          {/* Lista de Comprobación en Campo */}
-          <div className="border-t border-slate-200 pt-6 space-y-3 font-sans">
-            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider text-xs">
-              Checklist para la Auditoría en Planta / Puesto Real
-            </h3>
-            <ul className="space-y-2 text-xs text-slate-700">
-              {activeBooklet.fieldChecklist.map((chk, cIdx) => (
-                <li key={cIdx} className="flex items-start gap-2 bg-slate-50 p-2.5 rounded border border-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{chk}</span>
-                </li>
-              ))}
-            </ul>
+        {/* Modal Lightbox de Imagen si se selecciona alguna figura */}
+        {lightboxImage && (
+          <div
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+            onClick={() => setLightboxImage(null)}
+          >
+            <div
+              className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-3 bg-slate-900 text-white flex items-center justify-between text-xs">
+                <span className="font-semibold truncate max-w-lg">{lightboxImage.pie}</span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxImage(null)}
+                  className="p-1 hover:bg-slate-800 rounded text-slate-300 hover:text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="p-4 bg-slate-950 flex items-center justify-center overflow-auto max-h-[75vh]">
+                <img
+                  src={lightboxImage.url}
+                  alt={lightboxImage.pie}
+                  className="max-h-[70vh] w-auto object-contain"
+                />
+              </div>
+              <div className="p-3 bg-slate-100 border-t border-slate-200 text-xs text-slate-700 flex items-center justify-between">
+                <span className="font-mono text-slate-500">{lightboxImage.archivo}</span>
+                <a
+                  href={lightboxImage.url}
+                  download={lightboxImage.archivo}
+                  className="px-3 py-1 bg-sky-700 hover:bg-sky-800 text-white rounded font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Descargar Imagen</span>
+                </a>
+              </div>
+            </div>
           </div>
-
-          {/* Pie del cuadernillo */}
-          <footer className="border-t border-slate-200 pt-6 flex flex-wrap items-center justify-between gap-3 text-xs font-sans text-slate-600">
-            <button
-              type="button"
-              onClick={() => {
-                setReadBooklets((prev) => ({ ...prev, [activeChapter.id]: true }));
-                setCourseViewMode('campus');
-              }}
-              className="px-4 py-2 rounded bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer"
-            >
-              Completar Lectura y Volver al Campus
-            </button>
-
-            <button
-              type="button"
-              onClick={() => openClassroom(activeChapterIdx, 0)}
-              className="px-4 py-2 rounded bg-sky-700 hover:bg-sky-800 text-white font-semibold cursor-pointer"
-            >
-              Iniciar Clase en Diapositivas →
-            </button>
-          </footer>
-        </article>
+        )}
       </div>
     );
   }
@@ -1315,6 +1702,11 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
 
     return (
       <div className="max-w-[1140px] mx-auto px-3 sm:px-6 py-4 space-y-4">
+        <CampusFileUploadModal
+          isOpen={isUploadModalOpen}
+          onClose={() => setIsUploadModalOpen(false)}
+        />
+
         {/* BARRA SUPERIOR DEL AULA: VOLVER AL CAMPUS | UNIDAD XX | DIAPOSITIVA X/Y */}
         <div className="bg-white border border-slate-200 rounded-lg px-4 py-2.5 flex items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-2">
@@ -1338,6 +1730,16 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsUploadModalOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer border border-amber-600 transition-colors shadow-xs"
+              title="Subir archivos (PDF, fotos, JSON)"
+            >
+              <UploadCloud className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Subir Material</span>
+            </button>
+
             <button
               type="button"
               onClick={() => openReadingBooklet(activeChapterIdx)}
@@ -1518,6 +1920,28 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              {/* Locución y Guion de Cátedra de la Diapositiva */}
+              <div className="bg-sky-50/70 border border-sky-200 rounded-lg p-4 space-y-2 text-xs">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 font-bold text-sky-950 text-[11px] uppercase tracking-wider">
+                    <Volume2 className="w-3.5 h-3.5 text-sky-700" />
+                    <span>Locución y Explicación Docente</span>
+                  </div>
+                  {narratorState.status === 'idle' && (
+                    <button
+                      type="button"
+                      onClick={() => narratorRef.current?.speakScript(activeSlide.narrationScript)}
+                      className="text-[11px] font-semibold text-sky-700 hover:text-sky-900 underline cursor-pointer"
+                    >
+                      Escuchar
+                    </button>
+                  )}
+                </div>
+                <p className="text-slate-800 leading-relaxed text-xs italic font-serif">
+                  «{activeSlide.narrationScript}»
+                </p>
               </div>
 
               {/* Pregunta intercalada de validación de criterio si existe en la diapositiva */}
@@ -1749,8 +2173,13 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
 
   return (
     <div className="max-w-[840px] mx-auto px-4 py-6 space-y-6">
+      <CampusFileUploadModal
+        isOpen={isUploadModalOpen}
+        onClose={() => setIsUploadModalOpen(false)}
+      />
+
       {/* Barra de salida del examen */}
-      <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-4 flex items-center justify-between gap-3 shadow-xs">
+      <div className="bg-white border border-slate-200 rounded-lg p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
         <button
           type="button"
           onClick={() => setCourseViewMode('campus')}
@@ -1764,13 +2193,25 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
           Evaluación Semanal · Unidad {activeChapter.number}
         </span>
 
-        <button
-          type="button"
-          onClick={() => openClassroom(activeChapterIdx, 0)}
-          className="text-xs text-sky-700 hover:underline font-semibold cursor-pointer"
-        >
-          Repasar Clases
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsUploadModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer border border-amber-600 transition-colors shadow-xs"
+            title="Subir archivos (PDF, fotos, JSON)"
+          >
+            <UploadCloud className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Subir Material</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openClassroom(activeChapterIdx, 0)}
+            className="text-xs text-sky-700 hover:underline font-semibold cursor-pointer"
+          >
+            Repasar Clases
+          </button>
+        </div>
       </div>
 
       <form
@@ -1782,7 +2223,7 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
             Examen Teórico-Práctico · Unidad {activeChapter.number}: {activeChapter.shortTitle}
           </h2>
           <p className="text-xs text-slate-600">
-            Respondé las {activeChapter.quiz.length} preguntas de aplicación laboral. Aprobación mínima requerida: {PASSING_PERCENT}% (4 de 5 correctas).
+            Respondé las {activeChapter.quiz.length} preguntas de aplicación laboral. Aprobación mínima requerida: {PASSING_PERCENT}% ({Math.round(activeChapter.quiz.length * 0.8)} de {activeChapter.quiz.length} correctas).
           </p>
 
           {savedAttempt && (
