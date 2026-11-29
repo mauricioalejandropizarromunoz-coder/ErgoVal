@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Eye, Layers, Maximize2, Sparkles, X } from 'lucide-react';
 import { CourseVisualPlate, type CourseVisualPlateId } from './ErgoVisualPedagogy';
+import { CourseSlideDiagramCard, CUSTOM_SLIDE_DIAGRAM_IDS } from './CourseSlideDiagramCard';
 
 export type CourseAnnotationKind =
   | 'seleccion_metodo_flujo'
@@ -47,10 +48,22 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
     'diagram:proceso_7_pasos',
     'diagram:factores_riesgo_7',
   ]);
+  const isExtendedDiagram = CUSTOM_SLIDE_DIAGRAM_IDS.has(src);
   const schematicPlateId =
-    isPureSchematic && !CUSTOM_DIAGRAMS.has(src)
+    isPureSchematic && !CUSTOM_DIAGRAMS.has(src) && !isExtendedDiagram
       ? (src.replace('diagram:', '') as CourseVisualPlateId)
       : null;
+
+  if (isExtendedDiagram) {
+    return (
+      <figure className="bg-white border border-slate-300 rounded-lg overflow-hidden">
+        <CourseSlideDiagramCard diagramId={src} />
+        <figcaption className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 leading-relaxed">
+          {caption || alt}
+        </figcaption>
+      </figure>
+    );
+  }
 
   if (schematicPlateId) {
     return <CourseVisualPlate plateId={schematicPlateId} compact />;

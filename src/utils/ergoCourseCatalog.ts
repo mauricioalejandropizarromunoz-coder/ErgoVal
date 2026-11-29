@@ -327,6 +327,30 @@ const CUSTOM_IMAGE_CATALOG: Record<string, CustomSlideImageMeta> = {
     alt: 'Operario empujando carro industrial con ruedas de poliuretano',
     caption: 'Control de ingeniería en transporte de cargas: uso de carro rodante con manija ergonómica a altura de cintura y ruedas de baja resistencia.',
   },
+  'gen_traccion_carro.jpg': {
+    alt: 'Operario traccionando un carro industrial cargado por manija ergonómica',
+    caption: 'Evaluación de tracción de carro rodante: agarre a altura neutra con espalda erguida y registro de fuerza inicial y sostenida (Snook y Ciriello · Res. SRT 3345/15).',
+  },
+  'gen_transporte_manual.jpg': {
+    alt: 'Trabajador caminando por pasillo industrial transportando una caja cerca del tronco',
+    caption: 'Transporte manual de cargas caminando: el análisis por masa acumulada (kg/min, kg/h y techo de 10.000 kg/8 h) reemplaza a la ecuación NIOSH.',
+  },
+  'gen_transpaleta_ruedas.jpg': {
+    alt: 'Transpaleta eléctrica y carro ergonómico con ruedas grandes de poliuretano sobre piso liso',
+    caption: 'Controles de ingeniería para empuje y tracción: asistencia motorizada, ruedas de poliuretano de gran diámetro y mantenimiento de pisos y rodamientos.',
+  },
+  'gen_estres_termico_horno.jpg': {
+    alt: 'Puesto frente a horno industrial equipado con pantalla reflectante, campana extractora, ventilador y puesto de hidratación',
+    caption: 'Jerarquía de medidas frente al estrés térmico por calor: apantallamiento de radiación en origen, extracción localizada, ventilación y provisión continua de agua fresca.',
+  },
+  'gen_oficina_iram3753.jpg': {
+    alt: 'Vista lateral de puesto administrativo cumpliendo la postura sentada ideal IRAM 3753',
+    caption: 'Postura sentada de referencia (Norma IRAM 3753): pies apoyados, rodillas a 90°, apoyo lumbar firme, antebrazos descansando, muñecas neutras y borde superior del monitor a nivel ocular.',
+  },
+  'gen_auditoria_cierre.jpg': {
+    alt: 'Especialista en ergonomía y operario auditando un puesto de trabajo con lista de verificación',
+    caption: 'Auditoría ergonómica en campo y seguimiento del Protocolo SRT 886/15 para verificar efectividad de las mejoras y definir reevaluaciones.',
+  },
   'diagram:seleccion_metodo': {
     alt: 'Árbol de selección de método ergonómico según factor de riesgo',
     caption: 'Matriz visual de decisión rápida para vincular el factor de riesgo observado en campo con el método internacional y la Planilla SRT 886/15 correspondiente.',
@@ -348,29 +372,125 @@ const CUSTOM_IMAGE_CATALOG: Record<string, CustomSlideImageMeta> = {
     alt: 'Convención fotogramétrica de ángulos por prolongación en Kinovea',
     caption: 'Definición de ángulos de medición por prolongación de segmentos anatómicos y diferencia entre flexión real y ángulo incluido.',
   },
+  'diagram:kinovea_errores': {
+    alt: 'Los 3 errores clásicos en fotogrametría con Kinovea',
+    caption: 'Resumen de errores periciales a evitar: perspectiva oblicua, medición contra la vertical y confusión entre ángulo incluido y ángulo de flexión.',
+  },
   'diagram:u03_palanca_l5s1': {
     alt: 'Lámina de palanca vertebral L5-S1 y efecto de acercar la carga',
     caption: 'Modelo de palanca de primer género en L5-S1: comparación de compresión discal según distancia horizontal y postura del tronco.',
+  },
+  'diagram:nachemson_presion': {
+    alt: 'Gráfico comparativo de presión intradiscal relativa de Nachemson por postura',
+    caption: 'Variación relativa de la presión sobre el disco lumbar según la postura corporal (base 100 % de pie frente a sentado sin apoyo o inclinado con carga).',
+  },
+  'diagram:u04_rula_monigotes': {
+    alt: 'Esquema postural RULA de miembro superior y tronco',
+    caption: 'Criterios posturales de RULA para evaluar miembro superior (Grupo A) y cuello, tronco y piernas (Grupo B) sobre la postura más desfavorable.',
+  },
+  'diagram:rula_muscular_fuerza': {
+    alt: 'Modificadores de actividad muscular y carga en RULA',
+    caption: 'Reglas de puntuación en RULA para postura estática (>1 min) o repetitiva (>4/min) y tramos de carga física manipulados.',
+  },
+  'diagram:rula_tabla_c': {
+    alt: 'Tabla C y niveles de actuación del método RULA (1 a 4)',
+    caption: 'Conversión de puntajes corregidos C y D al resultado final de 1 a 7 y los cuatro niveles de acción ergonómica.',
+  },
+  'diagram:u04_owas_matriz': {
+    alt: 'Muestreo sistemático y codificación de 4 dígitos OWAS',
+    caption: 'Registro temporal de posturas OWAS cada 30 a 60 segundos con código de espalda, brazos, piernas y carga.',
+  },
+  'diagram:owas_categorias': {
+    alt: 'Categorías de acción 1 a 4 del método OWAS y priorización por frecuencia',
+    caption: 'Interpretación de las cuatro categorías de acción OWAS combinadas con el porcentaje de jornada en cada postura crítica.',
+  },
+  'diagram:u05_reba_monigotes': {
+    alt: 'Esquema de segmentos corporales del método REBA',
+    caption: 'Evaluación integral de cuerpo completo REBA: Grupo A (tronco, cuello, piernas) y Grupo B (brazo, antebrazo, muñeca).',
+  },
+  'diagram:reba_orden_calculo': {
+    alt: 'Flujo obligatorio de cálculo en el método REBA',
+    caption: 'Secuencia de cálculo REBA: Tabla A + carga (A′), Tabla B + agarre (B′), Tabla C y suma única de actividad muscular al final.',
+  },
+  'diagram:reba_niveles': {
+    alt: 'Niveles de actuación 0 a 4 en la escala REBA de 1 a 15',
+    caption: 'Clasificación de riesgo REBA desde Nivel 0 (inapreciable) hasta Nivel 4 (actuación inmediata en puntajes 11 a 15).',
+  },
+  'diagram:niosh_ejemplo_12kg': {
+    alt: 'Caso resuelto de ecuación NIOSH para levantamiento de cajas de 12 kg',
+    caption: 'Cálculo paso a paso con H=40 cm, V=30 cm, D=50 cm, A=30° y 2 lev/min: RWL = 8,8 kg e Índice LI = 1,36.',
+  },
+  'diagram:niosh_interpretacion': {
+    alt: 'Interpretación del Índice de Levantamiento NIOSH (LI)',
+    caption: 'Bandas de decisión del Índice de Levantamiento: aceptable (≤ 1,0), riesgo moderado (1,0–3,0) y condición crítica (≥ 3,0).',
+  },
+  'diagram:niosh_limites': {
+    alt: 'Casos excluidos del dominio de la ecuación NIOSH',
+    caption: 'Condiciones en las que NIOSH no es válido (una sola mano, sentado, >15/min o empuje/arrastre) y métodos sustitutos.',
   },
   'diagram:u06_tabla_295_levantamiento': {
     alt: 'Tabla oficial Res. MTESS 295/03 Anexo I para levantamiento manual de cargas',
     caption: 'Cribado normativo de la Resolución MTESS 295/03 Anexo I por altura vertical y distancia horizontal.',
   },
+  'diagram:snook_vs_niosh': {
+    alt: 'Comparación metodológica: Snook y Ciriello vs. ecuación NIOSH',
+    caption: 'Regla de campo: NIOSH evalúa levantamientos en el lugar; empuje, tracción y transporte caminando corresponden a Snook y Ciriello.',
+  },
   'diagram:u07_snook_dinamometro': {
     alt: 'Tablas de Snook y Ciriello y medición con dinamómetro (Res. SRT 3345/15)',
     caption: 'Parámetros de fuerza inicial de arranque y fuerza sostenida de traslado con dinamómetro digital según Res. SRT 3345/15.',
+  },
+  'diagram:snook_variables': {
+    alt: 'Las cuatro variables de entrada de Snook y Ciriello',
+    caption: 'Distancia del trayecto, frecuencia, altura real de empuñaduras y sexo poblacional para proteger al 90 % de trabajadores.',
+  },
+  'diagram:snook_ejemplo_transporte': {
+    alt: 'Ejemplo resuelto de transporte manual acumulado en kg/min',
+    caption: 'Cálculo de masa acumulada (25 kg × 2 traslados/min = 50 kg/min a 10 m) superando el límite admisible y exigiendo mecanización.',
+  },
+  'diagram:ocra_zonas': {
+    alt: 'Bandas de interpretación de puntaje OCRA Checklist',
+    caption: 'Clasificación de riesgo en extremidad superior según OCRA Checklist: desde óptimo (≤ 5) hasta riesgo alto (> 22,5).',
+  },
+  'diagram:jsi_factores': {
+    alt: 'Fórmula y seis multiplicadores del Job Strain Index (JSI)',
+    caption: 'Evaluación distal mano-muñeca con JSI mediante 6 multiplicadores y umbrales de seguridad (≤ 3) y peligro (> 7).',
+  },
+  'diagram:jsi_ejemplo_675': {
+    alt: 'Ejemplo resuelto JSI de 6,75 y mejora por herramienta neutra',
+    caption: 'Comparación cuantitativa de tarea de empaque con muñeca desviada (JSI = 6,75) frente a rediseño con herramienta neutra (JSI ≤ 3).',
   },
   'diagram:u08_ocra_nam_muneca': {
     alt: 'Gráfico NAM / HAL y factores de riesgo de movimientos repetitivos',
     caption: 'Relación entre Nivel de Actividad Manual (NAM/HAL), fuerza pico normalizada y límites de la Res. MTESS 295/03.',
   },
+  'diagram:tgbh_metabolismo': {
+    alt: 'Clasificación del gasto metabólico de trabajo (kcal/h) en estrés térmico',
+    caption: 'Niveles de carga metabólica liviano, moderado y pesado según Res. MTESS 295/03 y su efecto directo sobre los límites TGBH.',
+  },
   'diagram:u09_tabla_295_tgbh': {
     alt: 'Tabla límite de estrés térmico TGBH Res. MTESS 295/03 Anexo II',
     caption: 'Valores límite de TGBH según régimen trabajo-descanso y carga metabólica para trabajadores aclimatados.',
   },
+  'diagram:ceguera_termica': {
+    alt: 'Ceguera institucional frente al calor y ruptura mediante mediciones TGBH',
+    caption: 'Diferencia entre naturalizar el calor extremo por costumbre y auditarlo objetivamente con instrumento TGBH calibrado.',
+  },
   'diagram:u09_fanger_hilanderia_jean': {
     alt: 'Comparación entre estrés térmico TGBH y confort térmico Fanger',
     caption: 'Diferencia metodológica entre estrés térmico (salud/TGBH) y confort térmico ambiental (bienestar/Fanger PMV-PPD).',
+  },
+  'diagram:rosa_tabla_f': {
+    alt: 'Tabla F de tiempo diario y matriz final del método ROSA',
+    caption: 'Ajuste por duración de uso (±1 punto en Tabla F) y combinación final de Silla y Periféricos en escala 1 a 10.',
+  },
+  'diagram:srt886_planillas_4': {
+    alt: 'Las cuatro planillas obligatorias del Protocolo Resolución SRT 886/15',
+    caption: 'Estructura progresiva legal: Planilla 1 (Identificación), Planilla 2 (Descarte SÍ/NO), Planilla 3 (Evaluación avanzada) y Planilla 4 (Medidas).',
+  },
+  'diagram:srt886_priorizacion': {
+    alt: 'Seis criterios de priorización de intervenciones en Planilla 4 SRT 886/15',
+    caption: 'Criterios periciales para establecer plazos: severidad, reversibilidad, expuestos, factibilidad, coexistencia y antecedentes.',
   },
   'diagram:u10_rosa_pvd_informe': {
     alt: 'Estructura pericial del informe final y protocolo SRT 886/15',
@@ -392,7 +512,7 @@ for (const week of rawCursoData.semanas as RawWeek[]) {
 const DEDICATED_SLIDE_ANNOTATIONS: Record<string, CourseAnnotationKind> = {
   u01_s9: 'seleccion_metodo_flujo',
   u02_s8: 'kinovea_prolongacion',
-  u03_s4: 'biomecanica_l5s1',
+  u03_s3: 'biomecanica_l5s1',
   u06_s3: 'levantamiento_zonas',
   u07_s5: 'dinamometro_empuje',
   u08_s2: 'repetitividad_muneca',
@@ -401,9 +521,9 @@ const DEDICATED_SLIDE_ANNOTATIONS: Record<string, CourseAnnotationKind> = {
 };
 
 const DEDICATED_SLIDE_IMAGES: Record<string, string> = {
-  // Semana 1: Fundamentos (11 diapositivas con 11 recursos visuales distintos 100% alineados al tema)
-  u01_s1: 'extra_levantamiento_planta.jpg',
-  u01_s2: 'gen_evaluacion_campo.jpg',
+  // Semana 1: Fundamentos (11 diapositivas 100% alineadas al tema)
+  u01_s1: 'gen_evaluacion_campo.jpg',
+  u01_s2: 'extra_levantamiento_planta.jpg',
   u01_s3: 'diagram:proceso_7_pasos',
   u01_s4: 'S01_Fig1.3_par_s01.jpg',
   u01_s5: 'diagram:u01_srt886_flujo',
@@ -411,10 +531,10 @@ const DEDICATED_SLIDE_IMAGES: Record<string, string> = {
   u01_s7: 'diagram:factores_riesgo_7',
   u01_s8: 'gen_lesiones_tme_anatomia.jpg',
   u01_s9: 'diagram:seleccion_metodo',
-  u01_s10: 'gen_carro_empuje.jpg',
-  u01_s11: 'S04_Fig4.12_par_s04.jpg',
+  u01_s10: 'gen_transpaleta_ruedas.jpg',
+  u01_s11: 'gen_auditoria_cierre.jpg',
 
-  // Semana 2: Kinovea y medición angular (9 diapositivas con 9 imágenes/esquemas distintos)
+  // Semana 2: Kinovea y medición angular (9 diapositivas 100% alineadas)
   u02_s1: 'S02_Fig2.1_par_s02.jpg',
   u02_s2: 'gen_evaluacion_campo.jpg',
   u02_s3: 'S02_Fig2.2_sagital.png',
@@ -423,105 +543,105 @@ const DEDICATED_SLIDE_IMAGES: Record<string, string> = {
   u02_s6: 'diagram:u02_kinovea_angulos',
   u02_s7: 'S05_Fig5.5_r_flexpierna.png',
   u02_s8: 'extra_kinovea_perfil.jpg',
-  u02_s9: 'S04_Fig4.13_s04_propuesto.jpg',
+  u02_s9: 'diagram:kinovea_errores',
 
-  // Semana 3: Biomecánica L5-S1 (10 diapositivas con 10 imágenes/esquemas distintos)
+  // Semana 3: Biomecánica L5-S1 (10 diapositivas 100% alineadas)
   u03_s1: 'S03_Fig3.1_par_s03.jpg',
   u03_s2: 'S03_Fig3.2_compresion.png',
-  u03_s3: 'gen_palanca_vertebral.jpg',
-  u03_s4: 'extra_biomecanica_lumbar.jpg',
+  u03_s3: 'extra_biomecanica_lumbar.jpg',
+  u03_s4: 'gen_palanca_vertebral.jpg',
   u03_s5: 'diagram:u03_palanca_l5s1',
   u03_s6: 'extra_levantamiento_planta.jpg',
-  u03_s7: 'S04_Fig4.8_tronco.png',
+  u03_s7: 'diagram:nachemson_presion',
   u03_s8: 'gen_lesiones_tme_anatomia.jpg',
-  u03_s9: 'gen_carro_empuje.jpg',
+  u03_s9: 'gen_transpaleta_ruedas.jpg',
   u03_s10: 'S06_Fig6.1_par_s06.jpg',
 
-  // Semana 4: RULA y OWAS (11 diapositivas con 11 figuras oficiales distintas)
-  u04_s1: 'S04_Fig4.12_par_s04.jpg',
-  u04_s2: 'S04_Fig4.1_brazo.png',
-  u04_s3: 'S04_Fig4.3_muneca.png',
-  u04_s4: 'S04_Fig4.6_cuello.png',
-  u04_s5: 'S04_Fig4.5_giro.png',
-  u04_s6: 'S04_Fig4.8_tronco.png',
-  u04_s7: 'S04_Fig4.13_s04_propuesto.jpg',
-  u04_s8: 'S04_Fig4.12_owas_brazos.png',
+  // Semana 4: RULA y OWAS (11 diapositivas 100% alineadas)
+  u04_s1: 'S04_Fig4.13_s04_propuesto.jpg',
+  u04_s2: 'diagram:u04_rula_monigotes',
+  u04_s3: 'S04_Fig4.1_brazo.png',
+  u04_s4: 'S04_Fig4.8_tronco.png',
+  u04_s5: 'diagram:rula_muscular_fuerza',
+  u04_s6: 'diagram:rula_tabla_c',
+  u04_s7: 'S04_Fig4.12_par_s04.jpg',
+  u04_s8: 'diagram:u04_owas_matriz',
   u04_s9: 'S04_Fig4.13_owas_piernas.png',
-  u04_s10: 'S04_Fig4.14_owas_carga.png',
-  u04_s11: 'S04_Fig4.10_piernas.png',
+  u04_s10: 'diagram:owas_categorias',
+  u04_s11: 'S04_Fig4.12_owas_brazos.png',
 
-  // Semana 5: REBA (10 diapositivas con 10 figuras distintas)
-  u05_s1: 'S05_Fig5.9_par_s05.jpg',
-  u05_s2: 'S05_Fig5.1_r_tronco.png',
+  // Semana 5: REBA (10 diapositivas 100% alineadas)
+  u05_s1: 'S05_Fig5.1_r_tronco.png',
+  u05_s2: 'diagram:u05_reba_monigotes',
   u05_s3: 'S05_Fig5.3_r_cuello.png',
   u05_s4: 'S05_Fig5.2_r_troncomod.png',
   u05_s5: 'S05_Fig5.5_r_flexpierna.png',
   u05_s6: 'S05_Fig5.6_r_brazo.png',
-  u05_s7: 'S05_Fig5.7_r_brazomod.png',
-  u05_s8: 'S05_Fig5.8_r_muneca.png',
-  u05_s9: 'S05_Fig5.4_r_piernas.png',
-  u05_s10: 'extra_kinovea_perfil.jpg',
+  u05_s7: 'diagram:reba_orden_calculo',
+  u05_s8: 'diagram:reba_niveles',
+  u05_s9: 'S05_Fig5.9_par_s05.jpg',
+  u05_s10: 'S05_Fig5.8_r_muneca.png',
 
-  // Semana 6: NIOSH (10 diapositivas con 10 imágenes/esquemas distintos)
+  // Semana 6: NIOSH (10 diapositivas 100% alineadas)
   u06_s1: 'S06_Fig6.1_par_s06.jpg',
   u06_s2: 'S06_Fig6.2_niosh_hv.png',
   u06_s3: 'extra_levantamiento_planta.jpg',
   u06_s4: 'S06_Fig6.3_niosh_da.png',
-  u06_s5: 'gen_bolsa_cemento_25kg.jpg',
-  u06_s6: 'S06_Fig6.4_niosh_agarre.png',
+  u06_s5: 'diagram:niosh_ejemplo_12kg',
+  u06_s6: 'diagram:niosh_interpretacion',
   u06_s7: 'gen_palanca_vertebral.jpg',
-  u06_s8: 'extra_biomecanica_lumbar.jpg',
+  u06_s8: 'diagram:niosh_limites',
   u06_s9: 'diagram:u06_tabla_295_levantamiento',
-  u06_s10: 'S03_Fig3.2_compresion.png',
+  u06_s10: 'gen_bolsa_cemento_25kg.jpg',
 
-  // Semana 7: Snook y Ciriello (10 diapositivas con 10 imágenes/esquemas distintos)
+  // Semana 7: Snook y Ciriello (10 diapositivas 100% empuje, tracción y transporte — CERO fotos de levantamiento)
   u07_s1: 'gen_carro_empuje.jpg',
-  u07_s2: 'S04_Fig4.14_owas_carga.png',
+  u07_s2: 'diagram:snook_vs_niosh',
   u07_s3: 'diagram:u07_snook_dinamometro',
-  u07_s4: 'S06_Fig6.2_niosh_hv.png',
+  u07_s4: 'diagram:snook_variables',
   u07_s5: 'extra_dinamometro_empuje.jpg',
   u07_s6: 'S07_Fig7.1_par_s07.jpg',
-  u07_s7: 'extra_levantamiento_planta.jpg',
-  u07_s8: 'gen_bolsa_cemento_25kg.jpg',
-  u07_s9: 'gen_palanca_vertebral.jpg',
-  u07_s10: 'S06_Fig6.1_par_s06.jpg',
+  u07_s7: 'gen_transporte_manual.jpg',
+  u07_s8: 'diagram:snook_ejemplo_transporte',
+  u07_s9: 'gen_transpaleta_ruedas.jpg',
+  u07_s10: 'gen_traccion_carro.jpg',
 
-  // Semana 8: Movimientos Repetitivos (OCRA / JSI / NAM) (10 diapositivas con 10 imágenes/esquemas distintos)
+  // Semana 8: Movimientos Repetitivos (OCRA / JSI / NAM) (10 diapositivas 100% alineadas)
   u08_s1: 'S08_Fig8.2_par_s08.jpg',
   u08_s2: 'extra_movimientos_repetitivos.jpg',
   u08_s3: 'S08_Fig8.3_ocra_codo.png',
   u08_s4: 'S08_Fig8.4_ocra_muneca.png',
-  u08_s5: 'S04_Fig4.4_desv.png',
-  u08_s6: 'S04_Fig4.3_muneca.png',
-  u08_s7: 'S04_Fig4.5_giro.png',
+  u08_s5: 'diagram:ocra_zonas',
+  u08_s6: 'diagram:jsi_factores',
+  u08_s7: 'diagram:jsi_ejemplo_675',
   u08_s8: 'diagram:u08_ocra_nam_muneca',
-  u08_s9: 'S05_Fig5.8_r_muneca.png',
+  u08_s9: 'S04_Fig4.3_muneca.png',
   u08_s10: 'gen_lesiones_tme_anatomia.jpg',
 
-  // Semana 9: Ambiente Térmico (WBGT / Fanger) (10 diapositivas con 10 imágenes/esquemas distintos)
+  // Semana 9: Ambiente Térmico (WBGT / Fanger) (10 diapositivas 100% alineadas)
   u09_s1: 'S09_Fig9.1_par_s09.jpg',
   u09_s2: 'diagram:u09_fanger_hilanderia_jean',
   u09_s3: 'S09_Fig9.2_wbgt.png',
-  u09_s4: 'extra_levantamiento_planta.jpg',
+  u09_s4: 'diagram:tgbh_metabolismo',
   u09_s5: 'extra_medidor_tgbh.jpg',
   u09_s6: 'diagram:u09_tabla_295_tgbh',
-  u09_s7: 'gen_evaluacion_campo.jpg',
-  u09_s8: 'S04_Fig4.12_par_s04.jpg',
+  u09_s7: 'gen_estres_termico_horno.jpg',
+  u09_s8: 'diagram:ceguera_termica',
   u09_s9: 'S09_Fig9.3_fanger.png',
   u09_s10: 'S09_Fig9.4_pmv.png',
 
-  // Semana 10: Oficinas (ROSA) (11 diapositivas con 11 imágenes/esquemas distintos)
+  // Semana 10: Oficinas (ROSA), Protocolo SRT 886/15 e Informe Final (11 diapositivas 100% alineadas)
   u10_s1: 'S10_Fig10.10_par_s10.jpg',
   u10_s2: 'S10_Fig10.1_rosa_flow.png',
   u10_s3: 'S10_Fig10.2_rosa_A1.png',
   u10_s4: 'S10_Fig10.7_rosa_B2.png',
-  u10_s5: 'S10_Fig10.4_rosa_A3.png',
+  u10_s5: 'diagram:rosa_tabla_f',
   u10_s6: 'extra_estacion_oficina.jpg',
-  u10_s7: 'S10_Fig10.6_rosa_B1.png',
-  u10_s8: 'S10_Fig10.8_rosa_C1.png',
-  u10_s9: 'S10_Fig10.9_rosa_C2.png',
+  u10_s7: 'gen_oficina_iram3753.jpg',
+  u10_s8: 'diagram:srt886_planillas_4',
+  u10_s9: 'diagram:srt886_priorizacion',
   u10_s10: 'diagram:u10_rosa_pvd_informe',
-  u10_s11: 'S10_Fig10.3_rosa_A2.png',
+  u10_s11: 'gen_auditoria_cierre.jpg',
 };
 
 const DEDICATED_SLIDE_AUDIO: Record<string, string> = {
