@@ -34,15 +34,16 @@ export function listSpanishVoices(): NarratorVoiceOption[] {
     const l = v.lang.toLowerCase();
     const n = v.name.toLowerCase();
     let s = 0;
-    // Preferencia por acento argentino rioplatense y latinoamericano neutro
-    if (l.includes('es-ar')) s += 60;
-    else if (l.includes('es-419') || l.includes('es-uy') || l.includes('es-cl')) s += 45;
-    else if (l.includes('es-mx') || l.includes('es-us')) s += 35;
-    else if (l.includes('es-es')) s += 20;
+    // Preferencia estricta por acento latinoamericano neutro y argentino rioplatense (evitar gallego/España)
+    if (l.includes('es-ar')) s += 100;
+    else if (l.includes('es-419') || l.includes('es-uy') || l.includes('es-cl')) s += 85;
+    else if (l.includes('es-mx') || l.includes('es-us')) s += 70;
+    else if (l.includes('es-es')) s -= 50; // Penalización estricta para evitar acento de España / gallego
+    else s += 10;
 
     // Voces neurales / naturales de alta fidelidad
-    if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 30;
-    if (n.includes('google') || n.includes('microsoft')) s += 20;
+    if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 40;
+    if (n.includes('google') || n.includes('microsoft')) s += 25;
     if (
       n.includes('elena') ||
       n.includes('tomas') ||
@@ -53,7 +54,7 @@ export function listSpanishVoices(): NarratorVoiceOption[] {
       n.includes('gonzalo') ||
       n.includes('monica')
     ) {
-      s += 15;
+      s += 20;
     }
     return s;
   };
