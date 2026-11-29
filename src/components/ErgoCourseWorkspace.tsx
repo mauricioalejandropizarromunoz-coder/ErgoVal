@@ -2022,7 +2022,7 @@ export const ErgoCourseWorkspace: React.FC<Props> = ({ onOpenLabTool }) => {
                 <button
                   type="button"
                   disabled={!narratorState.supported}
-                  onClick={() => narratorRef.current?.speakScript(activeSlide.narrationScript)}
+                  onClick={() => narratorRef.current?.speakScript(activeAudioScript)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-sky-700 hover:bg-sky-800 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
                   <Play className="w-3.5 h-3.5" />

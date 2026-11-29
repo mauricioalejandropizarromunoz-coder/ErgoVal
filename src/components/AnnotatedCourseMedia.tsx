@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Eye, Layers, Maximize2, Sparkles, X } from 'lucide-react';
 import { CourseVisualPlate, type CourseVisualPlateId } from './ErgoVisualPedagogy';
 
@@ -34,10 +34,21 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
   const [kinoveaShowWrong, setKinoveaShowWrong] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
 
+  useEffect(() => {
+    setImgBroken(false);
+    setIsZoomOpen(false);
+    setKinoveaShowWrong(false);
+  }, [src]);
+
   const leverForceN = Math.round((biomechLoadKg * 9.81 * (biomechDistCm / 100)) / 0.05);
   const isPureSchematic = src.startsWith('diagram:');
+  const CUSTOM_DIAGRAMS = new Set([
+    'diagram:seleccion_metodo',
+    'diagram:proceso_7_pasos',
+    'diagram:factores_riesgo_7',
+  ]);
   const schematicPlateId =
-    isPureSchematic && src !== 'diagram:seleccion_metodo'
+    isPureSchematic && !CUSTOM_DIAGRAMS.has(src)
       ? (src.replace('diagram:', '') as CourseVisualPlateId)
       : null;
 
@@ -50,19 +61,23 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
       {/* Barra superior compacta del recurso visual */}
       <div className="px-3.5 py-2 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="font-medium text-slate-200 truncate">
-          {annotationKind === 'seleccion_metodo_flujo'
-            ? 'Guía de Navegación Rápida · Selección del Método por Factor de Riesgo'
-            : annotationKind === 'kinovea_prolongacion'
-              ? 'Lámina Fotogramétrica en Español · Convención Kinovea'
-              : annotationKind === 'biomecanica_l5s1'
-                ? 'Corte Anatómico L5–S1 · Sistema de Palanca Vertebral'
-                : annotationKind === 'dinamometro_empuje'
-                  ? 'Dinamómetro Digital Industrial · Lectura en Campo'
-                  : annotationKind === 'medidor_tgbh'
-                    ? 'Equipo TGBH (Estrés Térmico) · Identificación de Sensores'
-                    : annotationKind === 'oficina_rosa'
-                      ? 'Puesto Administrativo con PVD · Criterios ROSA'
-                      : 'Referencia Visual de Puesto Laboral (Argentina)'}
+          {src === 'diagram:proceso_7_pasos'
+            ? 'Flujo Metodológico · Los 7 Pasos de la Evaluación Ergonómica'
+            : src === 'diagram:factores_riesgo_7'
+              ? 'Identificación Inicial · Los 7 Factores de Riesgo Ergonómico'
+              : annotationKind === 'seleccion_metodo_flujo'
+                ? 'Guía de Navegación Rápida · Selección del Método por Factor de Riesgo'
+                : annotationKind === 'kinovea_prolongacion'
+                  ? 'Lámina Fotogramétrica en Español · Convención Kinovea'
+                  : annotationKind === 'biomecanica_l5s1'
+                    ? 'Corte Anatómico L5–S1 · Sistema de Palanca Vertebral'
+                    : annotationKind === 'dinamometro_empuje'
+                      ? 'Dinamómetro Digital Industrial · Lectura en Campo'
+                      : annotationKind === 'medidor_tgbh'
+                        ? 'Equipo TGBH (Estrés Térmico) · Identificación de Sensores'
+                        : annotationKind === 'oficina_rosa'
+                          ? 'Puesto Administrativo con PVD · Criterios ROSA'
+                          : 'Referencia Visual de Puesto Laboral (Argentina)'}
         </span>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -112,7 +127,65 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
 
       {/* Lienzo de imagen o esquema técnico 100% en español sin recortes */}
       <div className={`relative w-full ${isPureSchematic ? 'bg-slate-50' : 'bg-slate-950 min-h-[280px] max-h-[500px] flex items-center justify-center p-2'} select-none overflow-hidden`}>
-        {isPureSchematic && annotationKind === 'seleccion_metodo_flujo' ? (
+        {src === 'diagram:proceso_7_pasos' ? (
+          <div className="p-4 sm:p-5 space-y-3 bg-slate-50 text-xs">
+            <div className="bg-slate-900 text-white rounded-lg px-4 py-2.5 text-center">
+              <p className="font-bold text-sm">Ciclo Completo de Evaluación Ergonómica en 7 Pasos</p>
+              <p className="text-[11px] text-sky-300 mt-0.5">
+                Desde la observación directa en planta hasta la verificación posterior al rediseño
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {[
+                { n: '1', title: 'Observar', desc: 'Relevar la tarea real en campo, no solo el procedimiento escrito.', tone: 'border-sky-300 bg-white' },
+                { n: '2', title: 'Identificar', desc: 'Detectar los factores de riesgo (peligros) en cada subtarea.', tone: 'border-sky-300 bg-white' },
+                { n: '3', title: 'Elegir método', desc: 'Asignar RULA, REBA, NIOSH, Snook, OCRA, TGBH o ROSA según el peligro.', tone: 'border-indigo-300 bg-white' },
+                { n: '4', title: 'Medir', desc: 'Registrar pesos, distancias, ángulos, frecuencias y tiempos reales.', tone: 'border-indigo-300 bg-white' },
+                { n: '5', title: 'Interpretar', desc: 'Calcular el índice y compararlo con umbrales de acción legal.', tone: 'border-amber-300 bg-amber-50/40' },
+                { n: '6', title: 'Corregir', desc: 'Intervenir en el origen, mecanizar o rediseñar el puesto.', tone: 'border-emerald-300 bg-emerald-50/40' },
+                { n: '7', title: 'Reevaluar', desc: 'Volver a medir tras la mejora para confirmar reducción del riesgo.', tone: 'border-emerald-400 bg-emerald-50/70 sm:col-span-2' },
+              ].map((step) => (
+                <div key={step.n} className={`rounded-lg border p-3 ${step.tone} flex flex-col gap-1`}>
+                  <div className="flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
+                      {step.n}
+                    </span>
+                    <span className="font-bold text-slate-900">{step.title}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-snug">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : src === 'diagram:factores_riesgo_7' ? (
+          <div className="p-4 sm:p-5 space-y-3 bg-slate-50 text-xs">
+            <div className="bg-slate-900 text-white rounded-lg px-4 py-2.5 text-center">
+              <p className="font-bold text-sm">Los 7 Factores de Riesgo Ergonómico (Planilla 1 · SRT 886/15)</p>
+              <p className="text-[11px] text-sky-300 mt-0.5">
+                Cada factor detectado se vincula con su método de evaluación cuantitativa en Planilla 3
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {[
+                { n: '1', title: 'Posturas forzadas', desc: 'Posiciones mantenidas fuera de rango neutro (RULA, REBA, OWAS).', accent: 'bg-sky-700' },
+                { n: '2', title: 'Levantamiento de cargas', desc: 'Izar o descender bultos manualmente desde el piso o altura (NIOSH).', accent: 'bg-emerald-700' },
+                { n: '3', title: 'Empuje, arrastre y transporte', desc: 'Mover carros, zorras o transportar carga caminando (Snook y Ciriello).', accent: 'bg-teal-700' },
+                { n: '4', title: 'Movimientos repetitivos', desc: 'Ciclos cortos de extremidad superior con alta frecuencia (OCRA / JSI / NAM).', accent: 'bg-amber-600' },
+                { n: '5', title: 'Ambiente térmico', desc: 'Exposición a calor radiante o disconfort térmico (TGBH / Fanger).', accent: 'bg-red-600' },
+                { n: '6', title: 'Vibraciones', desc: 'Transmisión mecánica cuerpo entero o mano-brazo (Dec. 351/79 y Res. 295/03).', accent: 'bg-indigo-700' },
+                { n: '7', title: 'Organización del trabajo', desc: 'Ritmo impuesto, falta de pausas activas, turnos extensos y ausencia de rotación.', accent: 'bg-slate-800 sm:col-span-2 lg:col-span-3' },
+              ].map((f) => (
+                <div key={f.n} className={`rounded-lg border border-slate-200 bg-white overflow-hidden flex flex-col ${f.n === '7' ? 'sm:col-span-2 lg:col-span-3' : ''}`}>
+                  <div className={`${f.accent} text-white px-3 py-1.5 font-bold text-[11.5px] flex items-center gap-1.5`}>
+                    <span className="font-mono">{f.n}.</span>
+                    <span>{f.title}</span>
+                  </div>
+                  <p className="p-2.5 text-[11px] text-slate-700 leading-snug">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : isPureSchematic && annotationKind === 'seleccion_metodo_flujo' ? (
           <svg
             viewBox="0 0 1000 540"
             className="w-full h-auto block"
@@ -608,6 +681,7 @@ export const AnnotatedCourseMedia: React.FC<Props> = ({
               <img
                 src={src}
                 alt={alt}
+                referrerPolicy="no-referrer"
                 className="max-h-[75vh] w-auto max-w-full object-contain mx-auto"
               />
             </div>

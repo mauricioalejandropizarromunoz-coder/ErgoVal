@@ -107,43 +107,56 @@ export function humanizeSpeechText(raw: string): string {
       .replace(/\bJSI\b/g, 'Jota Ese I')
       .replace(/\bJ-S-I\b/g, 'Jota Ese I')
       .replace(/\bNAM\b/g, 'Nam')
+      .replace(/\bHAL\b/g, 'Hal')
       .replace(/\bROSA\b/g, 'Rosa')
       .replace(/\bFanger\b/gi, 'Fánguer')
       .replace(/\bFánguer\b/gi, 'Fánguer')
       .replace(/\bOSHA\b/g, 'Ósha')
       .replace(/\bÓsha\b/g, 'Ósha')
+      .replace(/\bTME\b/g, 'trastornos musculoesqueléticos')
 
       // Anatomía y columnas
       .replace(/\bL5[\-–\/]S1\b/gi, 'ele cinco, ese uno')
       .replace(/\bL4[\-–\/]L5\b/gi, 'ele cuatro, ele cinco')
+      .replace(/\bC7\b/g, 'ce siete')
       .replace(/\bL4\b/gi, 'ele cuatro')
       .replace(/\bL5\b/gi, 'ele cinco')
       .replace(/\bS1\b/gi, 'ese uno')
 
       // Normativa argentina (ampliación fonética pausada)
-      .replace(/\bSRT\b/g, 'S-R-T')
-      .replace(/\bese erre te\b/gi, 'S-R-T')
-      .replace(/\bMTESS\b/g, 'Ministerio de Trabajo')
       .replace(/\bRes\.\s*SRT\s*886\/15\b/gi, 'Resolución 886 de 2015 de la S-R-T')
       .replace(/\bRes\.\s*886\/15\b/gi, 'Resolución 886 de 2015')
+      .replace(/\bResolución\s+SRT\s*886\/15\b/gi, 'Resolución 886 de 2015 de la S-R-T')
       .replace(/\bRes\.\s*SRT\s*3345\/15\b/gi, 'Resolución 3345 de 2015 de la S-R-T')
       .replace(/\bRes\.\s*3345\/15\b/gi, 'Resolución 3345 de 2015')
+      .replace(/\bResolución\s+SRT\s*3345\/15\b/gi, 'Resolución 3345 de 2015 de la S-R-T')
       .replace(/\bRes\.\s*MTESS\s*295\/03\b/gi, 'Resolución 295 de 2003 del Ministerio de Trabajo')
       .replace(/\bRes\.\s*295\/03\b/gi, 'Resolución 295 de 2003')
-      .replace(/\bRes\.\s*SRT\s*42\/2018\b/gi, 'Resolución 42 de 2018')
+      .replace(/\bResolución\s+MTESS\s*295\/03\b/gi, 'Resolución 295 de 2003 del Ministerio de Trabajo')
+      .replace(/\bRes\.\s*SRT\s*42\/2018\b/gi, 'Resolución 42 de 2018 de la S-R-T')
+      .replace(/\bResolución\s+SRT\s*42\/2018\b/gi, 'Resolución 42 de 2018 de la S-R-T')
       .replace(/\bRes\.\s*SIyC\s*236\/2024\b/gi, 'Resolución 236 de 2024 de Comercio')
+      .replace(/\bResolución\s+SIyC\s*236\/2024\b/gi, 'Resolución 236 de 2024 de Comercio')
       .replace(/\bDec\.\s*351\/79\b/gi, 'Decreto 351 de 1979')
+      .replace(/\bDecreto\s*351\/79\b/gi, 'Decreto 351 de 1979')
       .replace(/\bLey\s*19\.587\b/gi, 'Ley 19587 de Higiene y Seguridad')
+      .replace(/\bSRT\b/g, 'S-R-T')
+      .replace(/\bSIyC\b/g, 'Comercio')
+      .replace(/\bMTESS\b/g, 'Ministerio de Trabajo')
+      .replace(/\bNTP\b/g, 'Nota Técnica')
 
       // Unidades físicas y métricas
       .replace(/\bTGBH\b/g, 'T-G-B-H')
-      .replace(/\bWBGT\b/g, 'índice T-G-B-H de temperatura de globo y bulbo húmedo')
-      .replace(/\bPMV\b/g, 'voto medio estimado P-M-V')
-      .replace(/\bPPD\b/g, 'porcentaje de personas insatisfechas P-P-D')
+      .replace(/\bWBGT\b/g, 'doble ve be ge te')
+      .replace(/\bPMV\b/g, 'P-M-V')
+      .replace(/\bPPD\b/g, 'P-P-D')
       .replace(/\bISO\s*7730\b/gi, 'norma ISO 7730')
       .replace(/\bISO\s*11228\b/gi, 'norma ISO 11228')
-      .replace(/\bIRAM\b/g, 'norma I-R-A-M')
+      .replace(/\bIRAM\b/g, 'I-R-A-M')
       .replace(/\bPVD\b/g, 'pantallas de visualización de datos')
+      .replace(/\bkcal\/h\b/gi, 'kilocalorías por hora')
+      .replace(/\bkg\/min\b/gi, 'kilos por minuto')
+      .replace(/\bkg\/h\b/gi, 'kilos por hora')
       .replace(/\bkgf\b/gi, 'kilogramos fuerza')
       .replace(/\bkg\b/gi, 'kilos')
       .replace(/\bcm\b/gi, 'centímetros')
@@ -164,23 +177,22 @@ export function splitPedagogicalSentences(rawScript: string): string[] {
   const normalized = humanizeSpeechText(rawScript);
   if (!normalized) return [];
 
-  // Separar en oraciones principales
-  const rawSegments = normalized.split(/(?<=[.!?:])\s+/);
+  // Separar en oraciones completas (manteniendo ':' unido a su enumeración salvo que supere el límite)
+  const rawSegments = normalized.split(/(?<=[.!?])\s+/);
   const chunks: string[] = [];
 
   for (const seg of rawSegments) {
     const clean = seg.trim();
     if (!clean) continue;
 
-    // Segmentos óptimos de respiración (máx ~140 caracteres)
-    if (clean.length <= 140) {
+    // Segmentos cómodos para Web Speech API (máx ~170 caracteres evita cortes en Chromium)
+    if (clean.length <= 170) {
       chunks.push(clean);
     } else {
-      // Subdividir oraciones largas en pausas de comas naturales
-      const commaParts = clean.split(/(?<=,)\s+/);
+      const subParts = clean.split(/(?<=[,;:])\s+/);
       let acc = '';
-      for (const part of commaParts) {
-        if ((acc + ' ' + part).trim().length > 130 && acc.trim().length > 0) {
+      for (const part of subParts) {
+        if ((acc + ' ' + part).trim().length > 155 && acc.trim().length > 0) {
           chunks.push(acc.trim());
           acc = part;
         } else {
@@ -202,6 +214,10 @@ export class PedagogicalCourseNarrator {
   private status: 'idle' | 'speaking' | 'paused' = 'idle';
   private runToken = 0;
   private pauseTimer: number | null = null;
+  private startTimer: number | null = null;
+  private watchdogTimer: number | null = null;
+  private keepAliveInterval: number | null = null;
+  private activeUtterance: SpeechSynthesisUtterance | null = null;
   private onStateChange?: (state: NarratorProgressState) => void;
   private onFinished?: () => void;
 
@@ -239,14 +255,19 @@ export class PedagogicalCourseNarrator {
     this.runToken += 1;
     const token = this.runToken;
     this.emitState();
-    this.speakCurrentChunk(token);
+    this.startKeepAlive();
+    // Pausa de 75 ms tras cancel() para evitar que Chromium descarte la nueva emisión
+    this.startTimer = window.setTimeout(() => {
+      this.speakCurrentChunk(token);
+    }, 75);
   }
 
   public pause(): void {
     if (!isSpeechSynthesisSupported()) return;
     if (this.status !== 'speaking') return;
-    this.clearTimer();
+    this.clearTimers();
     this.status = 'paused';
+    this.activeUtterance = null;
     window.speechSynthesis.cancel();
     this.emitState();
   }
@@ -258,12 +279,16 @@ export class PedagogicalCourseNarrator {
     this.runToken += 1;
     const token = this.runToken;
     this.emitState();
-    this.speakCurrentChunk(token);
+    this.startKeepAlive();
+    this.startTimer = window.setTimeout(() => {
+      this.speakCurrentChunk(token);
+    }, 50);
   }
 
   public stop(silent = false): void {
-    this.clearTimer();
+    this.clearTimers();
     this.runToken += 1;
+    this.activeUtterance = null;
     if (isSpeechSynthesisSupported()) {
       window.speechSynthesis.cancel();
     }
@@ -282,7 +307,10 @@ export class PedagogicalCourseNarrator {
       this.runToken += 1;
       const token = this.runToken;
       this.emitState();
-      this.speakCurrentChunk(token);
+      this.startKeepAlive();
+      this.startTimer = window.setTimeout(() => {
+        this.speakCurrentChunk(token);
+      }, 65);
     } else {
       this.emitState();
     }
@@ -292,11 +320,59 @@ export class PedagogicalCourseNarrator {
     return this.chunks;
   }
 
-  private clearTimer(): void {
+  private clearTimers(): void {
     if (this.pauseTimer !== null) {
       window.clearTimeout(this.pauseTimer);
       this.pauseTimer = null;
     }
+    if (this.startTimer !== null) {
+      window.clearTimeout(this.startTimer);
+      this.startTimer = null;
+    }
+    if (this.watchdogTimer !== null) {
+      window.clearTimeout(this.watchdogTimer);
+      this.watchdogTimer = null;
+    }
+    if (this.keepAliveInterval !== null) {
+      window.clearInterval(this.keepAliveInterval);
+      this.keepAliveInterval = null;
+    }
+  }
+
+  private startKeepAlive(): void {
+    if (this.keepAliveInterval !== null) {
+      window.clearInterval(this.keepAliveInterval);
+    }
+    // Evita el bug conocido de Chrome donde speechSynthesis entra en pausa automática tras ~14 s
+    this.keepAliveInterval = window.setInterval(() => {
+      if (this.status !== 'speaking' || !isSpeechSynthesisSupported()) return;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+    }, 4000);
+  }
+
+  private advanceFromChunk(token: number): void {
+    if (token !== this.runToken || this.status !== 'speaking') return;
+    if (this.watchdogTimer !== null) {
+      window.clearTimeout(this.watchdogTimer);
+      this.watchdogTimer = null;
+    }
+    this.activeUtterance = null;
+    this.currentIdx += 1;
+    if (this.currentIdx >= this.chunks.length) {
+      this.clearTimers();
+      this.status = 'idle';
+      this.currentIdx = 0;
+      this.emitState();
+      this.onFinished?.();
+      return;
+    }
+    // Pausa natural de respiración pedagógica (220 ms) entre frases
+    this.pauseTimer = window.setTimeout(() => {
+      this.emitState();
+      this.speakCurrentChunk(token);
+    }, 220);
   }
 
   private resolveVoice(): SpeechSynthesisVoice | null {
@@ -316,6 +392,7 @@ export class PedagogicalCourseNarrator {
   private speakCurrentChunk(token: number): void {
     if (token !== this.runToken || this.status !== 'speaking') return;
     if (this.currentIdx >= this.chunks.length) {
+      this.clearTimers();
       this.status = 'idle';
       this.currentIdx = 0;
       this.emitState();
@@ -325,6 +402,9 @@ export class PedagogicalCourseNarrator {
 
     const text = this.chunks[this.currentIdx];
     const utterance = new SpeechSynthesisUtterance(text);
+    // Retener referencia fuerte en la instancia para impedir recolección de basura (GC) en Chromium
+    this.activeUtterance = utterance;
+
     const voice = this.resolveVoice();
     if (voice) {
       utterance.voice = voice;
@@ -337,28 +417,35 @@ export class PedagogicalCourseNarrator {
     utterance.pitch = 1.0; // Tono natural docente
     utterance.volume = 1;
 
-    utterance.onend = () => {
-      if (token !== this.runToken || this.status !== 'speaking') return;
-      this.currentIdx += 1;
-      if (this.currentIdx >= this.chunks.length) {
-        this.status = 'idle';
-        this.currentIdx = 0;
-        this.emitState();
-        this.onFinished?.();
-        return;
-      }
-      // Pausa natural de respiración pedagógica (320 ms) entre frases
-      this.pauseTimer = window.setTimeout(() => {
-        this.emitState();
-        this.speakCurrentChunk(token);
-      }, 320);
+    let handled = false;
+    const finishOnce = () => {
+      if (handled || token !== this.runToken || this.status !== 'speaking') return;
+      handled = true;
+      this.advanceFromChunk(token);
     };
 
-    utterance.onerror = () => {
-      if (token !== this.runToken || this.status !== 'speaking') return;
-      this.status = 'idle';
-      this.emitState();
+    utterance.onend = finishOnce;
+
+    utterance.onerror = (ev) => {
+      if (handled || token !== this.runToken || this.status !== 'speaking') return;
+      // Si el navegador canceló por cambio de usuario, no avanzar
+      if (ev.error === 'canceled' || ev.error === 'interrupted') {
+        return;
+      }
+      handled = true;
+      this.advanceFromChunk(token);
     };
+
+    // Watchdog de respaldo si el sintetizador del sistema no dispara onend
+    if (this.watchdogTimer !== null) {
+      window.clearTimeout(this.watchdogTimer);
+    }
+    const estimatedMs = Math.max(8000, Math.round((text.length / 8) * (1 / this.rate) * 1000) + 5000);
+    this.watchdogTimer = window.setTimeout(() => {
+      if (!handled && token === this.runToken && this.status === 'speaking' && !window.speechSynthesis.speaking) {
+        finishOnce();
+      }
+    }, estimatedMs);
 
     this.emitState();
     window.speechSynthesis.speak(utterance);
